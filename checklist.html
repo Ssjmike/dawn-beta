@@ -257,7 +257,7 @@ $("devLine").textContent=device;
 $("homeLink").href="./"+(CODE?"?t="+encodeURIComponent(CODE):"");
 
 /* state: one document per tester */
-let me={name:"",ticks:{},notes:[]};
+let me={name:"",ticks:{},notes:[],deleted:[]};
 try{const l=JSON.parse(localStorage.getItem(SKEY)||"null");if(l)me=Object.assign(me,l)}catch(e){}
 const saveLocal=()=>{try{localStorage.setItem(SKEY,JSON.stringify(me))}catch(e){}};
 let online=false,writing=false,dirty=false;
@@ -266,7 +266,7 @@ function push(){
   if(!online)return;
   dirty=true;if(writing)return;
   writing=true;dirty=false;
-  B.call("checklist",{name:me.name,ticks:me.ticks,notes:me.notes.map(n=>({...n,stepText:textOf[n.step]||n.step}))})
+  B.call("checklist",{name:me.name,ticks:me.ticks,deleted:me.deleted||[],notes:me.notes.map(n=>({...n,stepText:textOf[n.step]||n.step}))})
     .then(()=>banner("Saved. "+(C.organiser||"The organiser")+" can see your progress.",true))
     .catch(err=>banner(B.why(err)+" Your work is kept on this device."))
     .finally(()=>{writing=false;if(dirty)push()});
@@ -307,7 +307,7 @@ function openSheet(step){
 }
 document.addEventListener("click",async e=>{
   const nb=e.target.closest("[data-note]");if(nb){openSheet(nb.dataset.note);return}
-  const del=e.target.closest("[data-del]");if(del){e.preventDefault();if(del.dataset.armed){me.notes=me.notes.filter(n=>n.id!==del.dataset.del);push();render()}else{del.dataset.armed="1";del.textContent="Tap again to delete"}return}
+  const del=e.target.closest("[data-del]");if(del){e.preventDefault();if(del.dataset.armed){me.notes=me.notes.filter(n=>n.id!==del.dataset.del);me.deleted=[...(me.deleted||[]),del.dataset.del];push();render()}else{del.dataset.armed="1";del.textContent="Tap again to delete"}return}
   const cp=e.target.closest("[data-copy]");if(cp){try{await navigator.clipboard.writeText($(cp.dataset.copy).textContent);cp.textContent="Copied"}catch(err){cp.textContent="Select & copy"}setTimeout(()=>{cp.textContent="Copy"},2000)}
 });
 $("genNote").addEventListener("click",()=>openSheet("general"));
@@ -331,10 +331,11 @@ async function load(){
     const r=await B.call("hello");
     const d=r.checklist||{};
     const ticks={...(d.ticks||{}),...me.ticks};
+    const gone=new Set(me.deleted||[]);
     const ids=new Set((d.notes||[]).map(n=>n.id));
-    const notes=[...(d.notes||[]),...me.notes.filter(n=>!ids.has(n.id))];
+    const notes=[...(d.notes||[]).filter(n=>!gone.has(n.id)),...me.notes.filter(n=>!ids.has(n.id))];
     const changed=Object.keys(ticks).length!==Object.keys(d.ticks||{}).length||notes.length!==(d.notes||[]).length;
-    me={name:(r.tester&&r.tester.name)||me.name,ticks,notes};
+    me={name:(r.tester&&r.tester.name)||me.name,ticks,notes,deleted:me.deleted||[]};
     online=true;saveLocal();render();
     if(changed)push();else banner("Connected. Your progress saves automatically.",true);
   }catch(err){banner(B.why(err)+" Your ticks stay on this device meanwhile.")}
