@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DAWN Partner Briefing</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a partner briefing, plain words first, technical detail on expand
+   IDEA a DAW arrangement view: lanes are parts of DAWN, clips are when they arrived, the playhead is beta 6
+   PICTURE the arrangement, built clips solid, plans hatched, off clips grey, with a readout line
+   COLOUR DAWN's own design system: Night Chart band (#18232f, sun #f4a259), Daybreak body (#e8f0f6, vermillion #e4572e)
+   TYPE Barlow Condensed for titles, Barlow for text, IBM Plex Mono for labels and figures
+   LAYOUT night band with title, figures and arrangement; a section row; then one band per section, cards in two columns, stacked on phones */
+:root{color-scheme:light;--bg:#e8f0f6;--card:#f4f8fb;--raised:#d3e0ea;--ink:#121d29;--soft:#2a3c50;--muted:#43566a;--line:#c3d2de;--line2:#8799aa;--acc:#e4572e;--acct:#a93515;--ok:#0c6c64;--okbg:#d5ece9;--warn:#8f5400;--cau:#aa2b1a;--nbg:#18232f}
+:root[data-theme=dark]{color-scheme:dark;--bg:#18232f;--card:#243447;--raised:#2e4259;--ink:#f6f1e7;--soft:#d7dde5;--muted:#a9b7c6;--line:#2e4259;--line2:#3b5068;--acc:#f4a259;--acct:#f4a259;--ok:#4cc6bd;--okbg:#1d3d43;--warn:#f4a259;--cau:#ff9a8d;--nbg:#101922}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#18232f;--card:#243447;--raised:#2e4259;--ink:#f6f1e7;--soft:#d7dde5;--muted:#a9b7c6;--line:#2e4259;--line2:#3b5068;--acc:#f4a259;--acct:#f4a259;--ok:#4cc6bd;--okbg:#1d3d43;--warn:#f4a259;--cau:#ff9a8d;--nbg:#101922}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Barlow,system-ui,-apple-system,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;font-weight:700;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5.2vw,54px);max-width:22ch}
+h2{font-size:clamp(28px,3.6vw,40px);max-width:30ch}
+h3{font-size:22px;font-weight:600}
+p{margin:0 0 .8em;max-width:70ch}
+a{color:var(--acct)}
+code,.mono{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:.86em;overflow-wrap:anywhere}
+.night{background:var(--nbg);color:#f6f1e7;--hl:#2e4259}
+.night a{color:#f4a259}
+.lock{display:flex;align-items:center;gap:12px;margin-bottom:22px;font-family:"Barlow Condensed",sans-serif;font-size:18px}
+.lock b{letter-spacing:.3em;font-weight:600;color:#f4a259}
+.lock span{color:#a9b7c6}
+.meta{color:#a9b7c6;margin:14px 0 0;font-size:15px}
+.lede{font-size:clamp(17px,1.6vw,19px);color:#d7dde5;max-width:62ch;margin-top:16px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:14px;margin:26px 0 28px;padding:0;list-style:none}
+.figs li{border-top:2px solid #3b5068;padding-top:10px}
+.figs b{display:block;font-family:"IBM Plex Mono",monospace;font-weight:500;font-size:clamp(26px,3vw,34px);color:#f6f1e7;white-space:nowrap}
+.figs span{color:#a9b7c6;font-size:15px}
+.stage{background:#1e2c3b;border:1px solid #2e4259;border-radius:16px;padding:18px clamp(12px,2vw,22px) 14px}
+.arr{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);gap:7px 14px;align-items:center}
+.ln{font-family:"IBM Plex Mono",monospace;font-size:13px;color:#a9b7c6;text-align:right}
+.tr{position:relative;height:34px;border-radius:6px;background:repeating-linear-gradient(to right,transparent 0 calc(14.2857% - 1px),#2e4259 calc(14.2857% - 1px) 14.2857%)}
+.tr::after{content:"";position:absolute;left:85.7143%;top:-4px;bottom:-4px;width:2px;margin-left:-1px;background:#f4a259;pointer-events:none}
+.ruler{height:auto;background:none;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));font-family:"IBM Plex Mono",monospace;font-size:13px;color:#a9b7c6}
+.ruler::after{top:auto;bottom:-6px;height:10px}
+.ruler div{padding:0 4px 6px;line-height:1.3}
+.ruler div small{display:block;font-size:13px;color:#8fa2b7}
+.ruler .now{color:#f4a259}
+.ruler .now small{color:#f4a259}
+.ruler .sh{display:none}
+.clip{position:absolute;top:3px;bottom:3px;border-radius:6px;border:1px solid transparent;padding:0 8px;text-align:left;font:500 14px/1 Barlow,sans-serif;cursor:pointer;color:#18232f;background:#f4a259;display:flex;align-items:center;overflow:hidden}
+.clip i{font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:clip}
+.clip.tight i{visibility:hidden}
+.clip.b{background:linear-gradient(#f7b475,#f4a259);box-shadow:inset 0 1px 0 #ffd7ad}
+.clip.p{background:repeating-linear-gradient(135deg,#243447 0 6px,#2a3d52 6px 12px);border:1.5px dashed #f4a259;color:#f6f1e7}
+.clip.o{background:#3b5068;color:#d7dde5}
+.clip.s{background:#243447;border:1.5px solid #4cc6bd;color:#4cc6bd}
+.clip:hover,.clip:focus-visible,.clip.on{outline:2px solid #f6f1e7;outline-offset:1px}
+.readout{margin:14px 0 0;min-height:3.1em;color:#f6f1e7;font-size:16px}
+.readout b{color:#f4a259;font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:6px;font-size:15px;color:#a9b7c6;padding:0;list-style:none}
+.legend i{display:inline-block;width:26px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:7px}
+.toc{position:relative;z-index:5;background:var(--card);border-bottom:1px solid var(--line);padding:0 max(5vw,16px)}
+.toc .in{display:flex;gap:6px;align-items:center}
+.toc nav{display:flex;gap:4px;overflow-x:auto;flex:1;padding:8px 0}
+.toc nav a{flex:none;color:var(--soft);text-decoration:none;font-weight:600;padding:10px 12px;border-radius:8px;min-height:44px;display:flex;align-items:center}
+.toc nav a:hover,.toc nav a:focus-visible{background:var(--raised);color:var(--ink)}
+button{font:inherit}
+.btn{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--ink);font-weight:600;cursor:pointer}
+.btn:hover{background:var(--raised)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media(min-width:900px){.toc{position:sticky;top:0}}
+section.band{border-bottom:1px solid var(--line)}
+.sec-lede{font-size:18px;color:var(--soft);margin:14px 0 24px;max-width:66ch}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,31em),1fr));gap:12px;align-items:start}
+details.card{background:var(--card);border:1px solid var(--line);border-radius:12px}
+details.card>summary{list-style:none;cursor:pointer;padding:16px 46px 16px 18px;position:relative;min-height:44px}
+details.card>summary::-webkit-details-marker{display:none}
+details.card>summary::after{content:"";position:absolute;right:20px;top:24px;width:9px;height:9px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .2s}
+details.card[open]>summary::after{transform:rotate(-135deg);top:28px}
+.st{display:block;font-family:"Barlow Condensed",sans-serif;font-weight:600;font-size:21px;line-height:1.15}
+.sl{display:block;color:var(--soft);margin-top:4px}
+.body{padding:0 18px 16px}
+.body ul{margin:0 0 .8em;padding-left:1.2em;max-width:68ch}
+.body li{margin-bottom:.3em}
+details.tech{border-top:1px dashed var(--line2);margin-top:6px}
+details.tech>summary{cursor:pointer;font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--muted);padding:12px 0;min-height:44px;display:flex;align-items:center}
+details.tech p,details.tech li{font-size:15px;color:var(--soft)}
+.chip{display:inline-block;font:500 13px/1.2 "IBM Plex Mono",monospace;padding:3px 8px;border-radius:999px;margin-top:8px;white-space:nowrap}
+.chip.b{background:var(--okbg);color:var(--ok)}
+.chip.p{border:1.5px dashed var(--acc);color:var(--acct)}
+.chip.u{border:1px solid var(--line2);color:var(--muted)}
+.chip.o{background:var(--raised);color:var(--soft)}
+.route{display:flex;flex-wrap:wrap;gap:10px 28px;list-style:none;padding:0;margin:0 0 30px}
+.route li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;flex:1 1 10.5em}
+.route li::after{content:"";position:absolute;right:-20px;top:50%;width:12px;height:12px;border-top:2px solid var(--acc);border-right:2px solid var(--acc);transform:translateY(-50%) rotate(45deg)}
+.route li:last-child::after{display:none}
+.route b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:19px;font-weight:600;line-height:1.15}
+.route span{color:var(--muted);font-size:15px}
+.route li.pl{border:1.5px dashed var(--acc);background:transparent}
+.split{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.bars{display:grid;gap:8px;margin:12px 0 6px}
+.bar{display:grid;grid-template-columns:4.2em minmax(0,1fr) 4.2em;gap:10px;align-items:center;font-family:"IBM Plex Mono",monospace;font-size:14px}
+.bar div{height:18px;background:var(--raised);border-radius:4px;overflow:hidden}
+.bar div i{display:block;height:100%;background:var(--acc)}
+.bar b{font-weight:500;text-align:right}
+.note{color:var(--muted);font-size:15px}
+.tw{overflow-x:auto;margin:6px 0 18px}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:500;color:var(--muted)}
+td.n{white-space:nowrap;font-family:"IBM Plex Mono",monospace;font-size:14px}
+.cols3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17em),1fr));gap:14px;margin:6px 0 24px}
+.col{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.col h3{margin-bottom:8px}
+.col ul{margin:0;padding-left:1.1em}
+.col li{margin-bottom:.35em}
+.col.pl{border:1.5px dashed var(--acc);background:transparent}
+.qs{counter-reset:q;list-style:none;padding:0;margin:0;display:grid;gap:10px;max-width:860px}
+.qs li{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:8px;padding:12px 16px}
+.qs li small{display:block;color:var(--muted);font-size:14px;margin-top:4px}
+footer{padding:28px max(5vw,16px) 48px;color:var(--muted);font-size:15px}
+@media(max-width:600px){
+  .arr{grid-template-columns:minmax(0,1fr);gap:4px}
+  .ln{text-align:left;margin-top:6px}
+  .ln:first-child{display:none}
+  .tr{height:28px}
+  .ruler .lg{display:none}
+  .ruler .sh{display:inline}
+  .ruler div small{display:none}
+  .split{grid-template-columns:minmax(0,1fr)}
+  .route{flex-direction:column;gap:22px}
+  .route li{flex:none}
+  .route li::after{right:auto;left:22px;top:auto;bottom:-17px;transform:rotate(135deg)}
+  table{font-size:14px}
+  th,td{padding:8px 6px}
+  .stack thead{display:none}
+  .stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}
+  .stack td{display:block;border:0;padding:3px 0}
+  .stack td::before{content:attr(data-l);display:block;font:500 13px "IBM Plex Mono",monospace;color:var(--muted)}
+  .stack td.n{white-space:normal}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="band night">
+ <div class="in">
+  <div class="lock">
+   <svg width="44" height="34" viewBox="5 19 54 42" aria-hidden="true"><path d="M14 38 A18 18 0 0 1 50 38 Z" fill="#f4a259"/><path d="M6 42 H58" stroke="#f6f1e7" stroke-width="2.5" stroke-linecap="round" fill="none"/><path d="M18 48 V52 M26 48 V58 M34 48 V55 M42 48 V60 M50 48 V53" stroke="#a9b7c6" stroke-width="3" stroke-linecap="round" fill="none"/></svg>
+   <div><b>MSR AUDIO</b><br><span>DAWN, the DAW Navigator</span></div>
+  </div>
+  <h1>DAWN at beta 6: the catalog is built, the OROS link comes next</h1>
+  <p class="lede">DAWN is a Mac app that finds every music session on every drive, plugged in or not, and reads inside Pro Tools, Ableton Live and REAPER sessions. Beta 6 also keeps a sealed log on the Mac of what appeared in session folders while a DAW was running. Sending that log to OROS as an outside time witness is planned, not built, and nothing licence-related is built yet.</p>
+  <p class="meta">A briefing for our partner, written 9 December 2026 about beta 6 (version 0.9.0b6). DAWN is a working name.</p>
+  <ul class="figs">
+   <li><b>30 days</b><span>from the first design note (9 Nov) to beta 6 (9 Dec)</span></li>
+   <li><b>6 betas</b><span>in 12 days, 28 Nov to 9 Dec</span></li>
+   <li><b>11 DAWs</b><span>whose projects it finds; 3 it reads inside</span></li>
+   <li><b>6,245</b><span>automated tests passed on the beta 6 code (2 known failures)</span></li>
+  </ul>
+  <div class="stage">
+   <div class="arr" id="arr" aria-label="Timeline of DAWN drawn as a DAW arrangement: lanes for each part of the app, clips for when each part arrived, the playhead at beta 6, and plans after it."></div>
+   <p class="readout" id="readout" aria-live="polite"><b>Playhead: beta 6, 9 December.</b> Each lane is a part of DAWN. Each clip starts at the beta that first gave it to testers; a clip starting with + adds to the one before. Tap or hover a clip to read it.</p>
+   <ul class="legend">
+    <li><i style="background:#f4a259"></i>In beta 6</li>
+    <li><i style="background:repeating-linear-gradient(135deg,#243447 0 4px,#2a3d52 4px 8px);border:1.5px dashed #f4a259"></i>Planned, not built</li>
+    <li><i style="background:#3b5068"></i>Switched off</li>
+    <li><i style="background:#243447;border:1.5px solid #4cc6bd"></i>Shown as "coming soon"</li>
+   </ul>
+  </div>
+ </div>
+</header>
+
+<div class="toc">
+ <div class="in">
+  <nav aria-label="Sections">
+   <a href="#today">What it does</a><a href="#built">How it was built</a><a href="#next">Where it's going</a><a href="#oros">OROS</a><a href="#testing">Test round</a><a href="#questions">Questions for you</a>
+  </nav>
+  <button class="btn" id="toggle-all" type="button">Open all</button>
+ </div>
+</div>
+
+<main>
+<section class="band" id="today">
+ <div class="in">
+  <h2>What DAWN does today: one catalog of every session, read without changing it</h2>
+  <p class="sec-lede">Everything in this section is in beta 6 and was checked against the code. Open a line for the plain explanation; the technical detail sits at the bottom of each, under "Under the hood".</p>
+  <div class="cards">
+
+   <details class="card" id="c-catalog"><summary><span class="st">A catalog of every session, on every drive</span><span class="sl">Including drives that are unplugged right now.</span><span class="chip b">In beta 6</span></summary>
+    <div class="body">
+     <p>You pick the drives and folders to watch. DAWN lists every session it finds, so you can search, sort and find a song without opening a DAW. An unplugged drive stays in the list, marked offline with when it was last seen. You can still search its sessions, but you can't open or play their files until the drive is back.</p>
+     <p>The first full scan is slow, about a second per session. After that DAWN keeps up with changes as drives change. A scan only lists folders and reads project files: it never writes into a session folder.</p>
+     <details class="tech" id="t-catalog"><summary>Under the hood</summary><p>An SQLite catalog (<code>core/catalog.py</code>) keyed by each drive's ID plus the folder's path, so a drive that mounts under another name is still recognised. A small native watcher (<code>native/fswatch.c</code>, macOS FSEvents) reports changed folders so the catalog updates live.</p></details>
+    </div></details>
+
+   <details class="card" id="c-readers"><summary><span class="st">A look inside Pro Tools, Live and REAPER sessions</span><span class="sl">Tracks, plug-ins, audio and missing files, before you open the session.</span><span class="chip b">In beta 6</span></summary>
+    <div class="body">
+     <p>For these three DAWs DAWN reads the session file itself and shows its tracks, plug-ins, audio files, sample rate and the DAW version, and counts audio files that are missing. Live and REAPER sessions also give their tempo; Pro Tools tempo is not read in this beta. Missing audio feeds a filter and the Caution page.</p>
+     <p>The Live and REAPER readers have been proven on hand-made test files only, which is why the test round asks for real ones.</p>
+     <details class="tech" id="t-readers"><summary>Under the hood</summary><p>Pro Tools: two small native helpers, <code>ptdump</code> and <code>ptunxor</code>, built from the open-source ptformat library (github.com/zamaudio/ptformat, LGPL-2.1, vendored at commit af15ee9). DAWN added four bounds checks so a damaged or crafted file can't crash the reader. <code>core/ptx.py</code> runs them with a 20-second limit, and a file that can't be read is stored as unreadable instead of being retried every scan. Live (<code>.als</code>, gzipped XML) and REAPER (<code>.rpp</code>, plain text) are read in plain Python under <code>core/readers/</code>.</p></details>
+    </div></details>
+
+   <details class="card" id="c-daws"><summary><span class="st">Projects found for 11 DAWs</span><span class="sl">Three are read inside; eight are found and organised for now.</span><span class="chip b">In beta 6</span></summary>
+    <div class="body">
+     <p><b>Read inside:</b> Pro Tools, Ableton Live, REAPER.</p>
+     <p><b>Found and organised:</b> Logic Pro, GarageBand, Studio One, Cubase, Nuendo, FL Studio, Bitwig Studio, Reason. Their detail panel says the inside isn't read yet.</p>
+     <p>Only the Pro Tools finding rules have been tried on real projects; the others were written from the file formats. Auto-saves and backups are never counted as sessions.</p>
+     <details class="tech" id="t-daws"><summary>Under the hood</summary><p><code>core/daws.py</code> recognises <code>.ptx .ptf .pts .als .logicx .band .rpp .song .cpr .npr .flp .bwproject .reason</code>. Only the three DAWs with a reader get an inside view; a "DAW" column in the catalog can be filtered.</p></details>
+    </div></details>
+
+   <details class="card" id="c-stages"><summary><span class="st">Stages, listening and a PDF report</span><span class="sl">Where each song stands, a player, and a printable summary.</span><span class="chip b">In beta 6</span></summary>
+    <div class="body">
+     <p>Each session can be given a stage: Idea, Writing, Tracking, Mixing, Mastered or Delivered, and the catalog can filter by it. The detail panel plays a session's audio through one player at the bottom of the window, and asks first if a DAW is running.</p>
+     <p>Export PDF saves what the detail panel shows, with paths and user names scrubbed out, and refuses to save inside a session folder.</p>
+     <details class="tech" id="t-stages"><summary>Under the hood</summary><p>Stages are stored as reserved tags (<code>core/stages.py</code>). Playback uses Qt's media player (<code>ui/transport.py</code>). The report is <code>core/session_report.py</code>.</p></details>
+    </div></details>
+
+   <details class="card" id="c-bpm"><summary><span class="st">BPM and key estimates for bounces</span><span class="sl">Worked out from the audio, with a confidence, and correctable by hand.</span><span class="chip b">In beta 6</span></summary>
+    <div class="body">
+     <p>On the Bounces page DAWN fills in tempo and key for bounced mixes. If the file's tags already hold them, those are used. Otherwise it listens to the middle three minutes and estimates both, with a confidence. Silence, a drone or a close call between related keys reads as unknown rather than a guess. Either can be set by hand.</p>
+     <p>They are estimates, not facts. The beta notes say so; the app's own labels don't yet.</p>
+     <details class="tech" id="t-bpm"><summary>Under the hood</summary><p><code>core/analysis.py</code>: macOS <code>afconvert</code> decodes to mono 22.05 kHz; tempo comes from autocorrelation of note onsets between 70 and 150 BPM; key from pitch-class profiles tuned on a library of tagged songs.</p></details>
+    </div></details>
+
+   <details class="card" id="c-copies"><summary><span class="st">Safe copies: a preview, a click, a check</span><span class="sl">Nothing is overwritten or deleted, and every copy is checked against its original.</span><span class="chip b">In beta 6</span></summary>
+    <div class="body">
+     <p>Every change shows a preview and waits for a click. The confirming step defaults to Back, so a stray Return can't start a copy. Files go into a hidden working folder, each is checked against its source, and only then does the folder get its real name. A copy that fails or is stopped is kept and labelled as an incomplete copy. The result says whether the contents alone, or the contents and Finder attributes, came across. One copy runs at a time.</p>
+     <ul>
+      <li><b>Set as main / Commit to main:</b> one main copy of each song, kept in Home Base.</li>
+      <li><b>Receive:</b> a delivery from Downloads goes into a new folder on a work drive.</li>
+      <li><b>Back up:</b> a session goes into a Backup or Cloud folder.</li>
+      <li><b>Copy them in:</b> audio a session uses from outside its own folder is pulled in.</li>
+     </ul>
+     <details class="tech" id="t-copies"><summary>Under the hood</summary><p><code>core/commit_engine.py</code>: SHA-256 of each file's contents, read in 1 MiB blocks (<code>core/hashing.py</code>), then one rename at the end. Links are copied as links, never followed. Planning a change writes nothing (<code>core/commit.py</code>).</p></details>
+    </div></details>
+
+   <details class="card" id="c-home"><summary><span class="st">Home Base, backups and Caution</span><span class="sl">Your master library, a straight answer on what's backed up, and a list of what needs a look.</span><span class="chip b">In beta 6</span></summary>
+    <div class="body">
+     <p>Home Base is the folder where sessions live for good. You can also name Backup and Cloud folders. A session counts as backed up only if an identical copy sits in one of them. Choosing these folders changes DAWN's settings only; it writes nothing to the drives.</p>
+     <p>The Caution page lists what needs a look: missing audio, drive problems, and sessions that look safe to remove because a backup exists. It never touches a drive itself. Any fix on disk is yours, in Finder.</p>
+     <details class="tech" id="t-home"><summary>Under the hood</summary><p><code>core/home_base.py</code> and <code>core/caution.py</code>. A dismissed Caution line stays hidden until the problem changes.</p></details>
+    </div></details>
+
+   <details class="card" id="c-dawmode"><summary><span class="st">DAW mode and the tracker</span><span class="sl">One switch to quiet the Mac for a session, and a log of what appeared while the DAW ran.</span><span class="chip b">In beta 6</span></summary>
+    <div class="body">
+     <p><b>DAW mode</b> quits the apps you list (normally, never by force), stops a running Time Machine backup, and can turn off Time Machine, Spotlight and update checks. Those three need your password and are off by default. It also turns on your own Focus shortcut. Every step is written down with its undo, so even a crash can be undone. If an undo can't run, DAWN says what to switch back on yourself. A check before it starts warns about anything that looks wrong.</p>
+     <p><b>The tracker</b> runs while Pro Tools, Live or REAPER is open and logs what appeared in session folders. While the DAW runs it never reads your files' contents and sends nothing. When the DAW quits, a background pass takes a fingerprint of each new file (a short code worked out from its contents), checks the folders again, and seals the run: a closing record linked to the one before, so the checker can spot a changed or missing line. A run left open for 24 hours gets a daily seal. Scans, copies and playback wait while a DAW runs.</p>
+     <p>DAWN has to be running for the tracker to record anything: there is no login item yet.</p>
+     <details class="tech" id="t-dawmode"><summary>Under the hood</summary><p><code>core/daw_mode.py</code>, <code>core/tracker.py</code>, <code>core/evidence_log.py</code>, <code>core/evidence_pass.py</code>. The log lives in its own <code>DAWN Evidence</code> folder in Application Support, apart from the catalog, and Remove DAWN leaves it unless you tick a separate box. A fingerprint is a SHA-256 hash; a seal is a closing record chained to the one before. Only Pro Tools, Live and REAPER are tracked (<code>core/daws.py</code>); the other eight join one at a time once their process names are checked on a real Mac.</p></details>
+    </div></details>
+
+   <details class="card" id="c-evidence"><summary><span class="st">Export evidence, with its own checker</span><span class="sl">A folder anyone can check without DAWN.</span><span class="chip b">In beta 6</span></summary>
+    <div class="body">
+     <p>From Settings, DAW mode, <b>Export evidence</b> makes a folder holding the log, the seals, a report as a PDF and a small checker program. The checker is plain Python and needs no DAWN. It says the record is consistent, or names the first place where it isn't.</p>
+     <p>What the record does not show is said up front:</p>
+     <ul>
+      <li>It shows that a file appeared while a DAW ran, not who made it.</li>
+      <li>It says nothing about time when DAWN wasn't running, and changes can be missed.</li>
+      <li>The Mac's own clock is the only time source.</li>
+      <li>Someone with access to the folder could rebuild the whole log without the check noticing.</li>
+     </ul>
+     <p>Whether a court accepts it is a lawyer's call, and the export says an attorney should look at it first. An outside time witness is shown only as "coming soon".</p>
+     <details class="tech" id="t-evidence"><summary>Under the hood</summary><p><code>core/evidence_export.py</code> builds the folder under a <code>.partial</code> name and moves it into place only when whole. <code>core/evidence_check.py</code> (checker version 4, Python 3.9 or later, standard library only) checks canonical JSON, a SHA-256 hash per line, unbroken sequence numbers and links, the chains of runs and of seals, each seal's count and final hash, and the manifest's hashes of every file.</p></details>
+    </div></details>
+
+   <details class="card" id="c-journal"><summary><span class="st">The beta journal and Report a problem</span><span class="sl">Nothing is sent unless the tester sends it.</span><span class="chip b">In beta 6</span></summary>
+    <div class="body">
+     <p>DAWN keeps a journal on the tester's Mac: scan times, sessions found per DAW, features used and errors. Names of drives, songs, files and other people never go in; anything that could hold a name gets a numbered placeholder first. Only the tester's own name and email, as they typed them, head the journal. The tester reads it under Settings, Beta, and sends it only if they choose.</p>
+     <p>Report a problem shows exactly what would be sent (versions, drive states, recent errors and a counts-only summary; no audio, no file or drive names) and opens a draft email to DAWN's support address in the tester's own Mail or Gmail. The tester presses Send.</p>
+     <details class="tech" id="t-journal"><summary>Under the hood</summary><p><code>core/journal.py</code> (a closed list of fields) and <code>core/beta_send.py</code>. DAWN has no network code of its own outside the assistant, which only talks to the Mac itself (127.0.0.1) and is switched off. With Gmail, the draft reaches Google when the compose page opens, before Send, and DAWN says so first.</p></details>
+    </div></details>
+
+   <details class="card" id="c-sun"><summary><span class="st">The sun in the menu bar</span><span class="sl">DAWN keeps watching when its window is closed.</span><span class="chip b">In beta 6</span></summary>
+    <div class="body">
+     <p>While DAWN runs, its sun sits in the Mac's menu bar. Its menu opens the Quick panel (the last five sessions), opens DAWN, rescans everything, switches DAW mode on or off and shows the log's status, and quits. Closing the window only hides it.</p>
+     <details class="tech" id="t-sun"><summary>Under the hood</summary><p><code>ui/tray.py</code>; the icon is a template image, so it tints with the menu bar.</p></details>
+    </div></details>
+
+   <details class="card" id="c-window"><summary><span class="st">Everything else in the window</span><span class="sl">Pages, settings, what it needs, and what's switched off.</span><span class="chip b">In beta 6</span></summary>
+    <div class="body">
+     <p><b>Pages:</b> All sessions, Bounces by song, Duplicates, Home Base, Backed up, Caution, Tags, Video and Drives. <b>Settings</b> has seven panes: General, Drives and folders, Backups and Caution, DAW mode, Privacy and access, Beta, License. Also a guided tour, two looks (Night and Daybreak), a first-run agreement step, and Remove DAWN, which only moves things to the Trash.</p>
+     <p><b>Switched off:</b> the assistant and its ⌘K bar. An outside time witness appears only as "coming soon".</p>
+     <p><b>Needs:</b> macOS 14 or later. Two downloads, Intel (58 MB) and Apple silicon (53 MB). It isn't notarized yet (Apple's check of an app), so the first open takes one extra step in System Settings or a right-click.</p>
+     <details class="tech" id="t-window"><summary>Under the hood</summary><p><code>ui/main_window.py</code>, <code>ui/settings_page.py</code>. Optional Homebrew <code>ffmpeg</code> is used for MP3 and video conversion; the rest uses tools built into macOS.</p></details>
+    </div></details>
+
+  </div>
+ </div>
+</section>
+
+<section class="band" id="built">
+ <div class="in">
+  <h2>How it was built: design first, then small tasks, each one reviewed</h2>
+  <p class="sec-lede">DAWN is written in Python, with Qt drawing the window. It was built with Claude Code, Anthropic's coding agent, working from Michael's decisions. Each beta started from a written design, and every planned task was reviewed before it was merged.</p>
+  <ol class="route" aria-label="How each beta was built, in order">
+   <li><b>Michael's call</b><span>what the beta is for, in his words</span></li>
+   <li><b>Design doc</b><span>13 written so far</span></li>
+   <li><b>Plan of small tasks</b><span>20 plans; 12 to 26 tasks a beta</span></li>
+   <li><b>Build each task</b><span>a fresh Claude agent per task</span></li>
+   <li><b>Review each task</b><span>a second agent; fixes re-reviewed</span></li>
+   <li><b>Whole-branch review</b><span>the strongest model reads all the beta's changes; one batch of fixes follows</span></li>
+   <li><b>Two full test suites</b><span>Intel, and the Python the app ships with</span></li>
+   <li><b>Build, check, sign</b><span>Intel and Apple-silicon images</span></li>
+   <li><b>Michael's yes</b><span>then he pushes it himself</span></li>
+  </ol>
+  <div class="split">
+   <div>
+    <h3>The six betas</h3>
+    <div class="tw"><table class="stack">
+     <thead><tr><th>Beta</th><th>Date</th><th>What it added</th></tr></thead>
+     <tbody>
+      <tr><td data-l="Beta" class="n">1</td><td data-l="Date" class="n">28 Nov</td><td data-l="What it added">A Pro Tools session catalog that includes unplugged drives and updates live; Home Base, Back up, Send and Receive; Caution; a Bounces page with BPM and key; Video; an optional local assistant. Intel only.</td></tr>
+      <tr><td data-l="Beta" class="n">2</td><td data-l="Date" class="n">29 Nov</td><td data-l="What it added">The MSR Audio design: Night and Daybreak looks, the sun mark, a new sidebar, a first-run screen, Settings, Report a problem.</td></tr>
+      <tr><td data-l="Beta" class="n">3</td><td data-l="Date" class="n">30 Nov</td><td data-l="What it added">Every DAW at file level: projects of 11 DAWs found; Live and REAPER read inside; a session's audio played; Stages; the PDF report. The first Intel and Apple-silicon images.</td></tr>
+      <tr><td data-l="Beta" class="n">4</td><td data-l="Date" class="n">1 Dec</td><td data-l="What it added">The beta journal, with names replaced; Report a problem through the tester's own email; the privacy notice and Beta Tester Agreement in the app.</td></tr>
+      <tr><td data-l="Beta" class="n">5</td><td data-l="Date" class="n">2 Dec</td><td data-l="What it added">The tester kit: the texts as PDFs on the disk image, an agreement step before anything opens, a short intake, Mail or Gmail, the sun in the menu bar.</td></tr>
+      <tr><td data-l="Beta" class="n">6</td><td data-l="Date" class="n">9 Dec</td><td data-l="What it added">Stability: slow work moved to the background with progress and Stop; DAW mode, the tracker and Export evidence with its checker; third-party notices; a hardened Pro Tools reader; the assistant switched off.</td></tr>
+     </tbody>
+    </table></div>
+   </div>
+   <div>
+    <h3>Tests passing at each beta</h3>
+    <div class="bars" id="bars"></div>
+    <p class="note">Full test suite on each release's code (the Intel run where two were made). Beta 6's two failures are known and explained: an assistant panel test, with the assistant switched off, and one memory-timing test that passes when run alone. Beta 5's Intel run had one timing failure when two suites ran at once.</p>
+   </div>
+  </div>
+  <div class="cards" style="margin-top:8px">
+   <details class="card" id="c-stack"><summary><span class="st">The stack and the size of it</span><span class="sl">Python, Qt, and four small native helpers.</span></summary>
+    <div class="body">
+     <ul>
+      <li>Python 3.12 or later; the shipped app carries python.org's Python 3.15.2. PySide6 and Qt 6.12, and NumPy. PyInstaller makes the app.</li>
+      <li>The code package is called <code>aem</code>, from the working name Audio Environment Manager. <code>core/</code> is the engine (79 files, about 19,100 lines), <code>ui/</code> the screens (75 files, about 30,400 lines), <code>assistant/</code> the switched-off assistant (19 files, about 6,800 lines).</li>
+      <li>56,735 lines of app code and 74,398 lines of tests in 331 files: the tests are larger than the app.</li>
+      <li>Four small native helpers: <code>ptdump</code> and <code>ptunxor</code> (read Pro Tools sessions), <code>share.m</code> (the Mac's own Share menu), <code>fswatch</code> (watches folders for changes).</li>
+      <li>819 commits on the main branch, the first on 9 November 2026.</li>
+     </ul>
+    </div></details>
+   <details class="card" id="c-process"><summary><span class="st">Reviews, in more detail</span><span class="sl">Per-task reviews, a whole-branch review, and a review of the whole codebase.</span></summary>
+    <div class="body">
+     <p>Each beta's plan was carried out task by task. Every task was reviewed for matching the design and for quality, and fixes were reviewed again. At the end, the strongest model reviewed all of the beta's changes together, and its findings went into one batch of fixes. Beta 3's whole-branch review, for example, covered 53 commits and found 0 critical and 6 important problems, all fixed before release.</p>
+     <p>On 6 December, before beta 6, eight reviewers read the whole codebase area by area (scan, file work, privacy, Qt, views, assistant, build, tests): 2 critical, 25 important and 44 minor findings, each tied to a file and line. Many of the fixes went into beta 6; the assistant's wait until it returns.</p>
+     <p>Claude's models were used by job: the largest for whole-branch reviews and hard fixes, a mid-size model for most builds and reviews, the smallest for mechanical work.</p>
+     <details class="tech" id="t-process"><summary>Under the hood</summary><p>Designs: <code>docs/superpowers/specs/</code>. Plans: <code>docs/superpowers/plans/</code>. Each beta's results: <code>docs/release/*-release-record.md</code>. The codebase review: <code>docs/reviews/2026-12-06-codebase-review.md</code>. Progress ledgers are kept outside git.</p></details>
+    </div></details>
+   <details class="card" id="c-pack"><summary><span class="st">How the Mac images are made</span><span class="sl">Two signed images, with checks run on both.</span></summary>
+    <div class="body">
+     <p>One build makes a universal app, which is split into an Intel app and an Apple-silicon app. Each is signed and goes into its own disk image with four PDFs: BETA, Privacy Notice, Beta Tester Agreement and Third-Party Notices. The build script then starts the app, has it scan a test drive, checks the signatures and checks both images.</p>
+     <p>The signature is "ad-hoc": made by us, not with an Apple Developer ID, and the app isn't notarized (checked by Apple). So on first open, macOS 15 users click Open Anyway in System Settings, and macOS 14 users right-click DAWN and choose Open. Not done for beta 6: the Apple-silicon app has never been run (the build Mac is Intel), and nobody has clicked through the built apps.</p>
+     <details class="tech" id="t-pack"><summary>Under the hood</summary><p><code>scripts/build_release.sh</code>, <code>packaging/DAWN.spec</code>, <code>scripts/thin_app.sh</code>. Checks: a smoke test, a bundle scan of a fixture drive, <code>codesign --verify --deep --strict</code>, <code>hdiutil verify</code>. Licences are listed in Third-Party Notices (51 pages): Qt and PySide6 (LGPL-3.0), FFmpeg (LGPL-2.1+), ptformat (LGPL-2.1+, with its source offered on request), Python (PSF) and others.</p></details>
+    </div></details>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="next">
+ <div class="in">
+  <h2>Where it's going: test first, then decide</h2>
+  <p class="sec-lede">Beta 6 is capped: no new features until the test round's results are in. There is no deadline for the next version: none of the items below is scheduled, and each says how firm it is. A brainstorm for the next version has started and hasn't decided anything yet; the test round's sorted notes feed into it.</p>
+  <div class="cards">
+   <details class="card" id="n-assistant"><summary><span class="st">The assistant comes back</span><span class="sl">A helper running a local model on the Mac.</span><span class="chip u">Known, not scheduled</span></summary>
+    <div class="body">
+     <p>The assistant is switched off in beta 6 and its code is kept. It runs a model on the Mac itself, through Ollama; nothing goes to the internet. The model picked is qwen3:8b. Its last exam, at beta 5, passed 56 of 57 cases, with 1 soft miss and no hard miss. Turning it back on needs a fresh exam and a few fixes. No date or owner is set.</p>
+     <details class="tech" id="t-assistant"><summary>Under the hood</summary><p>A setting (<code>assistant_enabled</code>, false in beta 6) keeps all assistant screens unbuilt, and nothing in this build contacts Ollama. Exams: <code>docs/assistant/exam/</code>; the beta 5 run took a median 28.5 seconds per answer on an Intel Mac.</p></details>
+    </div></details>
+   <details class="card" id="n-readers"><summary><span class="st">Reading inside Logic, FL Studio and the others</span><span class="sl">The eight DAWs that are found but not yet read.</span><span class="chip p">Planned, no order set</span></summary>
+    <div class="body"><p>The beta notes say "inside comes next" for Logic Pro, GarageBand, Studio One, Cubase, Nuendo, FL Studio, Bitwig Studio and Reason. No order or schedule is recorded.</p></div></details>
+   <details class="card" id="n-tracker"><summary><span class="st">More DAWs in the tracker</span><span class="sl">Today: Pro Tools, Live and REAPER.</span><span class="chip p">Design intent</span></summary>
+    <div class="body"><p>The tracker design names eight DAWs (Pro Tools, REAPER, Logic, Live, FL Studio, Cubase, Nuendo, Studio One), with a list that can grow. Each joins once its running app has been checked on a real Mac.</p></div></details>
+   <details class="card" id="n-login"><summary><span class="st">A login item for the tracker</span><span class="sl">So the log records even if DAWN wasn't opened.</span><span class="chip p">On the next-steps list</span></summary>
+    <div class="body"><p>Today DAWN has to be running for the tracker to record anything. The design puts a login item in the shipping work that comes next: a signed app, an installer, a login item and an approved helper.</p></div></details>
+   <details class="card" id="n-notary"><summary><span class="st">Notarization</span><span class="sl">So testers no longer need the extra first-open step.</span><span class="chip u">Decision to make</span></summary>
+    <div class="body"><p>Notarizing needs an Apple Developer ID, and the decision hasn't been made. The OROS plan asks a related question: whose Apple developer account to use (see Questions for you).</p></div></details>
+   <details class="card" id="n-wait"><summary><span class="st">The "can wait" list</span><span class="sl">About 110 small items from beta 6's final review. None blocks a release.</span><span class="chip u">Known, not scheduled</span></summary>
+    <div class="body">
+     <p>The largest group is tidying and widening the tests. The rest are wording and small display issues, rare timing cases that correct themselves on the next read, small speed items, edge cases, docs, dead code, build-script tidiness and optional hardening.</p>
+     <p>Also on the list: cleaning up sessions catalogued twice, fixing the two known test failures, and later product ideas from the beta notes (a full page per session, a BPM and key picker, pins in the Quick panel, a record per song).</p>
+    </div></details>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="oros">
+ <div class="in">
+  <h2>OROS: DAWN keeps the record on the Mac; the outside witness is still to build</h2>
+  <p class="sec-lede">Beta 6 builds the local half: DAW mode, the tracker, a sealed log and an evidence export with its checker. It builds nothing on the OROS side: no connection to an OROS server, no sign-in, no licences, no separate always-on OROS agent and no DAW plug-ins. In the app, the outside witness appears only as "coming soon"; the app doesn't name OROS yet. Nothing in beta 6 licenses, locks or enforces anything.</p>
+  <ol class="route" aria-label="The record's path, from a DAW run to OROS">
+   <li><b>A DAW runs</b><span>Pro Tools, Live or REAPER</span></li>
+   <li><b>The tracker notes what appears</b><span>no files opened, nothing sent</span></li>
+   <li><b>After the run: fingerprints and a seal</b><span>on this Mac</span></li>
+   <li><b>Export evidence and checker</b><span>for a lawyer or anyone else</span></li>
+   <li class="pl"><b>The seal's fingerprint goes to OROS</b><span>planned</span></li>
+   <li class="pl"><b>OROS sends back a signed time receipt</b><span>planned; needs the OROS server</span></li>
+  </ol>
+  <div class="split">
+   <div>
+    <h3>What "outside time witness" means</h3>
+    <p>After each DAW run, DAWN would send OROS a short fingerprint of that run's log, chained to the one before. OROS would note when it received it, by its own clock, and send back a signed receipt. Later, anyone could check that the log on the Mac is the one OROS saw, unchanged. For a seal, only the fingerprint would go, not the files; registering a song would also send that song's timeline entries. Michael chose to wait for the OROS server rather than use a third-party timestamp service.</p>
+    <p>The design puts one aim first, ahead of never losing anything and stopping leaks: a record of what happened while a song was made, and when, to back up a claim of who made it. It is meant to help in a credit or split dispute, when a leak surfaces, when getting paid or licensed, and when someone asks whether a song was made by a person or by AI. OROS witnesses and records; it doesn't lock.</p>
+   </div>
+   <div>
+    <h3>Your idea and the approved design</h3>
+    <p>Your goal was written up on 10 November as a first plan: an OROS licensing agent in the system tray, watching every DAW whenever an OROS file is touched, plus OROS plug-ins for the DAWs so metadata stays in the file and is written back on save or export. The same day Michael approved a design that takes a different route for now.</p>
+   </div>
+  </div>
+  <div class="tw"><table class="stack">
+   <thead><tr><th></th><th>First plan (from your goal)</th><th>Approved design (Michael, 10 Nov)</th></tr></thead>
+   <tbody>
+    <tr><td data-l="Topic"><b>Where OROS lives</b></td><td data-l="First plan">A separate agent in the system tray, always on, with no Dock icon.</td><td data-l="Approved design">Inside DAWN, as DAW mode and the tracker.</td></tr>
+    <tr><td data-l="Topic"><b>DAW plug-ins</b></td><td data-l="First plan">AAX for Pro Tools, AU for Logic and GarageBand, VST3 for the others, keeping metadata in the file.</td><td data-l="Approved design">None for now. A plug-in hears only its own track slot, can't see imports, and can't write the exported file. Plug-ins come back only if users need something only a plug-in can do.</td></tr>
+    <tr><td data-l="Topic"><b>Identity</b></td><td data-l="First plan">Not settled.</td><td data-l="Approved design">The OROS account plus the machine. iLok isn't used: there is no supported way for another app to read an iLok account.</td></tr>
+    <tr><td data-l="Topic"><b>What comes first</b></td><td data-l="First plan">A Pro Tools monitor as the agent's first module.</td><td data-l="Approved design">DAW mode and the tracker, now in beta 6.</td></tr>
+    <tr><td data-l="Topic"><b>Metadata in files</b></td><td data-l="First plan">Written into WAV, AIFF, MP3, FLAC and M4A tags, and re-stamped on export.</td><td data-l="Approved design">Planned, not built. Each user picks: the OROS record and DAWN's catalog only (the default; the file is never touched), also written into the file, or written into a tagged copy. A written tag holds only the OROS record ID, any licence ID and a link to check it.</td></tr>
+   </tbody>
+  </table></div>
+  <div class="cols3">
+   <div class="col"><h3>Built in beta 6</h3><ul>
+    <li>DAW mode</li>
+    <li>The tracker, for Pro Tools, Live and REAPER</li>
+    <li>A sealed, chained log on the Mac</li>
+    <li>Export evidence and the stand-alone checker</li>
+    <li>A queue file of seals waiting for OROS, which nothing sends yet</li>
+   </ul></div>
+   <div class="col pl"><h3>Planned, not built</h3><ul>
+    <li>Sending seals to OROS and keeping its receipts</li>
+    <li>OROS sign-in and registering a machine</li>
+    <li>Tagging songs, a Ready list, a timeline per song, tags written into files</li>
+    <li>More DAWs tracked, and a login item</li>
+    <li>The OROS server's end, built by the OROS team to the design's section 9</li>
+    <li>Later: Windows, installers and signing, leak tracing</li>
+   </ul></div>
+   <div class="col"><h3>Not decided</h3><ul>
+    <li>What an OROS licence enforces</li>
+    <li>Whether to start the Avid/PACE process, should plug-ins return</li>
+    <li>Whose Apple developer account to use</li>
+    <li>Whether a court accepts an export: a lawyer's call</li>
+   </ul></div>
+  </div>
+  <div class="cards">
+   <details class="card" id="o-api"><summary><span class="st">The proposed connection between DAWN and OROS</span><span class="sl">A proposal in the design that the OROS team must confirm.</span><span class="chip p">Planned</span></summary>
+    <div class="body">
+     <ul>
+      <li>HTTPS on OROS's own domain. No server key ships inside the app.</li>
+      <li>Sign-in in the browser, which hands a token back to DAWN; the token is kept in the Mac's Keychain.</li>
+      <li>Five calls: list my licences, register this machine, seal a session, register a song, and check.</li>
+      <li><b>Seal a session</b> sends the machine's ID, the log's fingerprint, the previous fingerprint and the number of entries. It gets back OROS's received-at time and a signed receipt.</li>
+      <li>An optional TrackDNA analysis step would take the audio; it stays separate and optional.</li>
+     </ul>
+     <p>DAWN is to be built and tested against a local stand-in until OROS's end is live.</p>
+     <details class="tech" id="t-api"><summary>Under the hood</summary><p>Section 9 of <code>docs/oros/2026-11-10-oros-tracker-daw-mode-design.md</code>. The first plan is <code>docs/oros/2026-11-10-oros-licensing-agent-plan.md</code>, marked "not approved; nothing here is built" and superseded where the two differ. In beta 6 the seal's witness field reads "none yet", and <code>queue.jsonl</code> lists only end-of-run seals, so a future sender would need to read the seals folder as well.</p></details>
+    </div></details>
+   <details class="card" id="o-words"><summary><span class="st">The words DAWN uses about OROS</span><span class="sl">It records; it never claims to lock or protect.</span></summary>
+    <div class="body"><p>OROS records and never locks. The app's screens and the evidence export never say "prevents", "controls", "verified provenance", "born licensed", "airtight" or "training-data-cleared", and the evidence export avoids "proves", "verified", "certified", "admissible", "court-ready", "tamper-proof" and "immutable". Allowed: "registered with OROS", "OROS-witnessed timeline" (only once a seal has really been witnessed), "recorded on" a date. The status words are "consistent" or "broken at" a named place.</p></div></details>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="testing">
+ <div class="in">
+  <h2>The beta 6 test round: gathering data, not adding features</h2>
+  <p class="sec-lede">Beta 6 is frozen. A small group of testers runs it on their own Macs and reports through a shared checklist and the beta journal. A fix build happens only for a crash at launch, an install that can't finish, or a file changed or lost. As of 9 December nothing has gone out yet, and the dates below are a proposal that Michael will set.</p>
+  <div class="split">
+   <div>
+    <h3>What it tests: 34 steps in six parts</h3>
+    <div class="tw"><table>
+     <thead><tr><th>Part</th><th>Steps</th><th>Covers</th></tr></thead>
+     <tbody>
+      <tr><td>Start</td><td class="n">3</td><td>Note the Mac, close the DAW, plug in drives</td></tr>
+      <tr><td>Install and first run</td><td class="n">7</td><td>Download, first open, agreement, Full Disk Access, drives, tour</td></tr>
+      <tr><td>First scan and catalog</td><td class="n">6</td><td>Scan time, every project found, detail panel, search, unplug and replug, play a bounce</td></tr>
+      <tr><td>Everyday use</td><td class="n">6</td><td>Speed, progress and Stop, PDF, one change through a preview, quit and reopen</td></tr>
+      <tr><td>DAW mode and evidence</td><td class="n">8</td><td>Turn DAW mode on, work about 10 minutes, back to normal, export and run the checker</td></tr>
+      <tr><td>Wrap up</td><td class="n">4</td><td>Send the journal, optional removal, overall impression</td></tr>
+     </tbody>
+    </table></div>
+   </div>
+   <div>
+    <h3>The questions, in order</h3>
+    <ol>
+     <li>Does the Apple-silicon image open? It has never been run.</li>
+     <li>Does DAWN find every project? Most finding rules come from file formats, not real projects.</li>
+     <li>Does it stay quick?</li>
+     <li>Do DAW mode and the tracker work on real sessions?</li>
+     <li>No changed or lost files, ever.</li>
+     <li>Where do people get stuck?</li>
+    </ol>
+    <p><b>Who:</b> 3 to 6 testers plus Michael, ideally covering Apple-silicon and Intel Macs, macOS 14 and 15, Pro Tools, Live and REAPER users, another DAW, and one archive of 500 or more sessions.</p>
+    <p><b>Proposed dates:</b> images out Thu 10 Dec, check-in Mon 14 Dec, last notes Fri 18 Dec, journals by Sun 20 Dec.</p>
+    <p><b>Feedback:</b> ticks and notes in the shared checklist, the journal the tester sends, and Report a problem for crashes. Testers are never asked for an evidence export, their catalog, sessions or audio.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="questions">
+ <div class="in">
+  <h2>Questions for you</h2>
+  <p class="sec-lede">These are the open questions from the OROS plan and design that need an answer from the OROS side. Answer them however suits you: reply to Michael, or open an issue in the DAWN repository on GitHub.</p>
+  <ol class="qs">
+   <li>What should an OROS licence enforce: playback, export, number of copies, a time limit, or only keep a record of how and when it was made?<small>Open question 2 in the first plan; not answered anywhere yet.</small></li>
+   <li>Does the proposed connection (sign-in, register a machine, seal a session, register a song, check) fit OROS's side, and when could DAWN test against it?<small>Design section 9: a proposal for the OROS team to confirm.</small></li>
+   <li>The design lets each user choose whether the OROS tag is also written into the audio file, or into a tagged copy; by default the file is never touched. Is that what OROS needs?<small>Open question 4 in the first plan; the design answers it with three choices (section 5.5).</small></li>
+   <li>After Pro Tools, Live and REAPER, which DAWs matter most to OROS users?<small>Open question 5; it helps decide which DAWs the tracker and the readers take on next.</small></li>
+   <li>Windows: now, later or never?<small>Open question 6; the design puts it later.</small></li>
+   <li>Whose Apple developer account should sign and notarize DAWN, and request any special Apple permissions later?<small>Open question 8, and the notarization decision.</small></li>
+   <li>Plug-ins are off the table for now. Is there a job only a plug-in could do that should bring them back, and with it the Avid/PACE process?<small>Open question 7, and the design's rule for plug-ins.</small></li>
+  </ol>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="in">
+  <p>Written on 9 December 2026 from DAWN's repository at beta 6 (the main branch, commit ef0b4b6): BETA.md, CHANGELOG.md, the release records, the OROS documents in <code>docs/oros/</code> and the code. Every "in beta 6" line was checked against the code; plans are marked as plans. The same documents are in the GitHub repository, once you have access.</p>
+ </div>
+</footer>
+
+<script>
+{
+const cols=[["Beta 1","B1","28 Nov"],["Beta 2","B2","29 Nov"],["Beta 3","B3","30 Nov"],["Beta 4","B4","1 Dec"],["Beta 5","B5","2 Dec"],["Beta 6","B6","9 Dec"],["Next","Next","no date"]];
+const lanes=[
+ ["Catalog",[[0,5,"b","Every session, every drive, unplugged too","Beta 1 on: one catalog of every session on every drive, unplugged drives included."],[5,6,"b","+ Fast, with Stop","Beta 6: slow work moved to the background, with progress bars and Stop buttons."]]],
+ ["Reading inside",[[0,2,"b","Pro Tools","Beta 1 on: Pro Tools sessions read inside."],[2,6,"b","+ Live, REAPER · 11 DAWs found","Beta 3: Ableton Live and REAPER read inside too, and projects of 11 DAWs found."],[6,7,"p","Logic, FL Studio…","Next, not scheduled: reading inside Logic, FL Studio and the other six."]]],
+ ["Copies, backups",[[0,6,"b","Checked copies, Home Base, Back up, Receive","Beta 1 on: copies with a preview first and a check after; Home Base, Back up and Receive."]]],
+ ["Listen, report",[[0,2,"b","Bounces, BPM & key","Beta 1 on: the Bounces page with a player and BPM and key estimates."],[2,6,"b","+ Play, Stages, PDF","Beta 3: play a session's audio, Stages, and the PDF session report."]]],
+ ["Look, testers",[[1,3,"b","Night & Daybreak","Beta 2 on: the MSR Audio design, two looks and the sun mark."],[3,4,"b","+ Journal","Beta 4: the beta journal, with names replaced."],[4,6,"b","+ Tester kit, sun","Beta 5: the tester kit, and the sun in the menu bar."]]],
+ ["DAW mode, record",[[5,6,"b","Tracker, seals","Beta 6: DAW mode, the tracker, the sealed log, and Export evidence with its checker."],[6,7,"p","Login item, more DAWs","Next, not scheduled: a login item, and more DAWs tracked."]]],
+ ["Assistant",[[0,5,"b","Local assistant","Beta 1 to beta 5: an optional assistant running a local model on the Mac."],[5,6,"o","Off","Beta 6: switched off, its code kept."],[6,7,"p","Return","Next, not scheduled: the assistant returns after a fresh exam."]]],
+ ["OROS",[[5,6,"s","Soon","Beta 6: an outside time witness is shown only as \"coming soon\"; the app doesn't name OROS yet."],[6,7,"p","Outside witness","Planned: seals sent to OROS for a signed time receipt. Needs the OROS server."]]]
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+const arr=document.getElementById("arr"),out=document.getElementById("readout");
+const ruler='<div class="ln" aria-hidden="true"></div><div class="tr ruler">'+cols.map((c,i)=>'<div class="'+(i===5?"now":"")+'"><span class="lg">'+esc(c[0])+'</span><span class="sh">'+esc(c[1])+'</span><small>'+esc(c[2])+'</small></div>').join("")+'</div>';
+let n=0;const all=[];
+arr.innerHTML=ruler+lanes.map(l=>'<div class="ln">'+esc(l[0])+'</div><div class="tr">'+l[1].map(c=>{all.push([l[0],c]);const i=n++;return '<button type="button" class="clip '+c[2]+'" data-i="'+i+'" style="left:calc('+(c[0]*100/7).toFixed(4)+'% + 2px);width:calc('+((c[1]-c[0])*100/7).toFixed(4)+'% - 4px)" aria-label="'+esc(l[0]+": "+c[4])+'"><i>'+esc(c[3])+'</i></button>'}).join("")+'</div>').join("");
+const clips=[...arr.querySelectorAll(".clip")];
+function show(b){clips.forEach(x=>x.classList.toggle("on",x===b));const a=all[+b.dataset.i];out.innerHTML='<b>'+esc(a[0])+'.</b> '+esc(a[1][4])}
+clips.forEach(b=>{b.addEventListener("click",()=>show(b));b.addEventListener("mouseenter",()=>show(b));b.addEventListener("focus",()=>show(b))});
+function fit(){clips.forEach(c=>{c.classList.remove("tight");const i=c.firstChild;if(i.scrollWidth>c.clientWidth-20)c.classList.add("tight")})}
+const ro=new ResizeObserver(fit);ro.observe(arr);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+const tests=[["Beta 1",4288],["Beta 2",4585],["Beta 3",4818],["Beta 4",4972],["Beta 5",5206],["Beta 6",6245]];
+document.getElementById("bars").innerHTML=tests.map(t=>'<div class="bar"><span>'+t[0]+'</span><div><i style="width:'+(t[1]/6245*100).toFixed(1)+'%"></i></div><b>'+t[1].toLocaleString("en-US")+'</b></div>').join("");
+const KEY="dawn-partner-briefing.open.v1";
+let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){saved={}}
+const ds=[...document.querySelectorAll("details[id]")];
+const btn=document.getElementById("toggle-all");
+function upd(){btn.textContent=ds.every(d=>d.open)?"Close all":"Open all"}
+ds.forEach(d=>{if(saved[d.id])d.open=true;d.addEventListener("toggle",()=>{saved[d.id]=d.open;try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}upd()})});
+btn.addEventListener("click",()=>{const open=!ds.every(d=>d.open);ds.forEach(d=>{d.open=open})});
+function go(){const h=location.hash.slice(1);if(!h)return;const el=document.getElementById(h);if(el&&el.tagName==="DETAILS"){el.open=true;el.scrollIntoView()}}
+addEventListener("hashchange",go);go();upd();
+}
+</script>
+</body>
+</html>
