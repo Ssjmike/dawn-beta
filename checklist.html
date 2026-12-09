@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DAWN beta 6: test checklist</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday tool for testers on phones, clear and friendly
+   IDEA a test run sheet taped to a road case, with an LED meter and a notes pad per step
+   PICTURE the live checklist, headed by the LED meter; the organiser's results live in the Google Sheet
+   COLOUR charcoal case, tape off-white labels, signal green, amber for confusing, red for bugs, blue for ideas
+   TYPE Barlow Condensed labels + Barlow text
+   LAYOUT laptop: checklist 2/3, side column 1/3; phone: name, meter, checklist, notes */
+:root{color-scheme:dark;--bg:#141517;--case:#1d1f22;--edge:#2c2f34;--ink:#eeeae0;--mute:#9a9790;--tape:#e9e4d4;--tapeink:#1a1a18;--go:#33d17a;--amber:#ffb020;--rec:#ff3b30;--idea:#5aa9ff}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip;padding-bottom:40px}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;margin:0;line-height:1.05;letter-spacing:-.01em}
+h1{font-size:clamp(34px,6vw,52px);text-wrap:balance}
+h2{font-size:24px}
+h3{font-size:19px;margin-bottom:10px}
+.sub{color:var(--mute)}
+.intro{max-width:70ch;color:#cfcbc1;margin-top:8px}
+.meter{margin-top:18px;background:var(--case);border:1px solid var(--edge);border-radius:12px;padding:14px}
+.leds{display:grid;gap:4px;grid-template-columns:repeat(var(--n),minmax(0,1fr));height:30px}
+.leds b{border-radius:3px;background:#262a2e}
+.leds b.lit{background:var(--go)}
+.phases{display:grid;grid-template-columns:repeat(var(--p),minmax(0,1fr));gap:4px;margin-top:8px}
+.phases a{font:600 13px Barlow,sans-serif;color:var(--mute);text-decoration:none;padding:6px 2px;border-top:2px solid var(--edge);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.phases a.done{color:var(--go);border-color:var(--go)}
+.stat{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between;margin-top:10px;color:var(--mute);font-size:14px}
+.stat strong{color:var(--ink);font-size:17px}
+.grid{display:grid;gap:24px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.grid{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}.side{position:sticky;top:16px;align-self:start}}
+.card,.phase{background:var(--case);border:1px solid var(--edge);border-radius:12px;margin-bottom:16px}
+.card{padding:16px}
+.phase{overflow:hidden}
+.ph{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--edge)}
+.tag{background:var(--tape);color:var(--tapeink);font:700 15px "Barlow Condensed",sans-serif;padding:3px 10px;border-radius:2px;transform:rotate(-1.5deg);white-space:nowrap}
+.ph h2{flex:1}
+.cnt{font:600 14px Barlow,sans-serif;color:var(--mute);white-space:nowrap}
+.cnt.full{color:var(--go)}
+ul{list-style:none;margin:0;padding:0}
+li{display:flex;align-items:flex-start;gap:8px;padding:0 12px 0 0;border-top:1px solid #23262a}
+li:first-child{border-top:0}
+li label{flex:1;display:flex;gap:14px;align-items:flex-start;padding:12px 4px 12px 16px;min-height:52px;cursor:pointer}
+li input{appearance:none;flex:none;width:26px;height:26px;margin:1px 0 0;border:2px solid #4b5057;border-radius:6px;display:grid;place-content:center;cursor:pointer}
+li input:checked{background:var(--go);border-color:var(--go)}
+li input:checked::after{content:"";width:12px;height:7px;border:3px solid #0f1a12;border-top:0;border-right:0;transform:translateY(-2px) rotate(-45deg)}
+li input:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+li span{flex:1}
+li small{display:block;color:var(--mute);font-size:14px;line-height:1.45;margin-top:2px}
+li input:checked+span b{color:var(--mute);text-decoration:line-through;text-decoration-color:#5d6168}
+.nb{margin-top:8px;flex:none;min-height:40px;font-size:14px;padding:0 10px}
+.nb .c{display:inline-block;min-width:20px;margin-left:6px;border-radius:10px;background:#3a3f45;font-size:12px;padding:0 6px}
+.nb.bug{border-color:var(--rec)}
+button{font:600 15px Barlow,sans-serif;color:var(--ink);background:#2a2e33;border:1px solid #3a3f45;border-radius:8px;min-height:44px;padding:0 14px;cursor:pointer}
+button:hover{border-color:var(--mute)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+button.primary{background:var(--go);color:#0f1a12;border-color:var(--go)}
+button:disabled{opacity:.5;cursor:default}
+.wide{width:100%}
+input[type=text],textarea,select{width:100%;font:16px Barlow,sans-serif;color:var(--ink);background:#0c0d0e;border:1px solid var(--edge);border-radius:8px;min-height:44px;padding:8px 10px}
+textarea{min-height:110px;resize:vertical}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>input{flex:1 1 200px}
+.kinds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:10px 0}
+.kinds label{display:block;text-align:center;border:1px solid #3a3f45;border-radius:8px;padding:9px 4px;cursor:pointer;font-weight:600;font-size:14px}
+.kinds input{position:absolute;opacity:0}
+.kinds input:checked+span{color:#0f1a12}
+.kinds label:has(input:checked){border-color:transparent}
+.kinds label.k-works:has(input:checked){background:var(--go)}
+.kinds label.k-bug:has(input:checked){background:var(--rec)}
+.kinds label.k-confusing:has(input:checked){background:var(--amber)}
+.kinds label.k-idea:has(input:checked){background:var(--idea)}
+.pill{display:inline-block;font:700 12px Barlow,sans-serif;border-radius:4px;padding:1px 7px;color:#0f1a12;white-space:nowrap}
+.p-works{background:var(--go)}.p-bug{background:var(--rec)}.p-confusing{background:var(--amber)}.p-idea{background:var(--idea)}
+.note{border-top:1px solid var(--edge);padding:10px 0;font-size:15px}
+.note:first-child{border-top:0}
+.note .meta{color:var(--mute);font-size:13px;margin-top:2px}
+.note p{margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:5;background:#22252a;border-top:2px solid var(--edge);padding:16px max(4vw,16px) calc(16px + env(safe-area-inset-bottom,0px));box-shadow:0 -10px 30px #0008}
+.sheet .wrap{max-width:720px}
+.banner{border-radius:10px;padding:10px 14px;margin-top:14px;font-size:15px;background:#2a2410;border:1px solid #5a4a14}
+.banner.ok{background:#122217;border-color:#1f5a32}
+.cmd{display:flex;gap:8px;align-items:center;margin:8px 0}
+code{font:14px/1.4 ui-monospace,Menlo,monospace;background:#0c0d0e;border:1px solid var(--edge);border-radius:6px;padding:9px 10px;flex:1;overflow-wrap:anywhere;color:#d6f5e3}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;font-size:15px;margin:0}
+.kv dt{color:var(--mute);white-space:nowrap}
+.kv dd{margin:0}
+details{border-top:1px solid var(--edge);padding:10px 0}
+details:first-of-type{border-top:0}
+summary{cursor:pointer;font-weight:600;min-height:28px}
+details p{margin:6px 0 0;color:#cfcbc1;font-size:15px}
+.results{border-top:4px solid var(--tape)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--edge);vertical-align:top}
+th{color:var(--mute);font-weight:600}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bar{height:8px;background:#262a2e;border-radius:4px;overflow:hidden;min-width:80px}
+.bar i{display:block;height:100%;background:var(--go)}
+[hidden]{display:none!important}
+@media(max-width:600px){.kinds{grid-template-columns:repeat(2,minmax(0,1fr))}table{font-size:13px}th,td{padding:6px 4px}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <h1 id="title">Beta test</h1>
+  <div class="sub" id="subtitle"></div>
+  <div class="sub" style="margin-top:4px"><a id="homeLink" href="./" style="color:inherit">← Your welcome page: the agreement and the download</a></div>
+  <div class="intro" id="intro"></div>
+  <div class="banner" id="banner" hidden></div>
+  <div class="card" id="nameCard" style="margin-top:16px" hidden>
+    <h3>Who's testing?</h3>
+    <div class="row"><input type="text" id="nameIn" maxlength="60" placeholder="Your name" autocomplete="name"><button class="primary" id="nameSave">Start</button></div>
+  </div>
+  <div class="meter" aria-label="Your progress">
+    <div class="leds" id="leds"></div>
+    <nav class="phases" id="phaseNav"></nav>
+    <div class="stat"><span><strong id="doneN">0</strong> of <strong id="allN">0</strong> done<span id="who"></span></span><span id="nextUp"></span></div>
+  </div>
+</div></header>
+
+<main class="band" style="padding-top:0"><div class="wrap">
+  <div class="grid">
+    <section id="list"></section>
+    <aside class="side">
+      <div class="card"><h3>Saw something?</h3><div style="font-size:15px;color:#cfcbc1;margin-bottom:10px">Tap <b>Note</b> on any step, or send a general note here.</div><button class="wide" id="genNote">Add a general note</button></div>
+      <div class="card"><h3>My notes</h3><div id="myNotes"><div class="sub">No notes yet.</div></div></div>
+      <div class="card" id="cmdCard" hidden><h3>Commands</h3><div id="cmds"></div></div>
+      <div class="card" id="factCard" hidden><h3 id="factTitle">Good to know</h3><dl class="kv" id="facts"></dl></div>
+      <div class="card" id="fixCard" hidden><h3 id="fixTitle">If something breaks</h3><div id="fixes"></div></div>
+      <div class="sub" style="font-size:14px" id="privacy"></div>
+    </aside>
+  </div>
+</div></main>
+
+<div class="sheet" id="sheet" hidden role="dialog" aria-labelledby="sheetStep"><div class="wrap">
+  <div class="row" style="justify-content:space-between"><h3 id="sheetStep" style="margin:0">Note</h3><button id="sheetX" aria-label="Close">Close</button></div>
+  <div class="kinds" role="radiogroup" aria-label="Kind of note">
+    <label class="k-works"><input type="radio" name="kind" value="works"><span>Works</span></label>
+    <label class="k-bug"><input type="radio" name="kind" value="bug" checked><span>Bug</span></label>
+    <label class="k-confusing"><input type="radio" name="kind" value="confusing"><span>Confusing</span></label>
+    <label class="k-idea"><input type="radio" name="kind" value="idea"><span>Idea</span></label>
+  </div>
+  <textarea id="noteText" maxlength="3000" placeholder="What did you do, what happened, what did you expect?"></textarea>
+  <div class="row" style="justify-content:space-between;margin-top:10px"><span class="sub" style="font-size:13px" id="devLine"></span><button class="primary" id="noteSend">Send note</button></div>
+</div></div>
+
+<script src="config.js"></script>
+<script src="api.js"></script>
+<script>
+/* ===== EDIT ONLY THIS BLOCK ===== */
+const CONFIG={
+  title:"DAWN beta 6: test checklist",
+  subtitle:"Version 0.9.0b6 · round 1 · 10 to 18 December",
+  intro:"Work through the steps at your own pace, in two sittings of about an hour: Start to Use first, then DAW mode. Tick each step when it's done, and tap Note whenever something works, breaks, confuses you, or gives you an idea.",
+  organiser:"Michael",
+  storageKey:"shared-checklist.dawn-beta6-round1.v1",
+  sections:[
+    {id:"start",tag:"Start",title:"Before you start",items:[
+      ["Note your Mac","Tap Note and type the model, chip and macOS version, for example “MacBook Air, M2, macOS 15.2”. Apple menu ▸ About This Mac shows all three. It helps us read your other notes."],
+      ["Close your DAW","Pro Tools especially. Keep it closed until the first scan has finished."],
+      ["Plug in the drives that hold your sessions",""]
+    ]},
+    {id:"install",tag:"Install",title:"Install and first run",items:[
+      ["Download the image for your chip","From your welcome page, once you've signed the agreement there. Apple M-series chip: DAWN-0.9.0b6-apple-silicon.dmg. Intel processor: DAWN-0.9.0b6-intel.dmg. If the Apple-silicon one won't open, try the Intel one and tell us in a Note."],
+      ["Drag DAWN into Applications and open it","macOS stops the first launch. On macOS 15: System Settings ▸ Privacy & Security ▸ Open Anyway. On macOS 14: right-click DAWN ▸ Open ▸ Open. Note anything that didn't match."],
+      ["Read and accept the Beta Tester Agreement","Type your name and email. I agree turns on once both are filled in and you've scrolled to the end."],
+      ["Answer the setup page, or skip it","Every question is optional. It tells us which DAWs you use."],
+      ["Give DAWN Full Disk Access, then Quit and reopen","Open System Settings ▸ switch DAWN on ▸ back in DAWN, click Quit and reopen. It should come back on the same screen, with step 1 ticked."],
+      ["Choose your drives and a Home Base, then Start scanning","Tick the drives that hold your sessions, or Choose a folder…"],
+      ["Take the tour","About a minute, or later from Help ▸ Take the tour. Did anything it pointed at look wrong?"]
+    ]},
+    {id:"scan",tag:"Scan",title:"First scan and the catalog",items:[
+      ["Let the first scan finish","About a second per session, in the background. Note how many sessions it found and roughly how long it took."],
+      ["Check that DAWN found your projects","Look for a few you know. Note any it missed, and anything listed that isn't a project, with the DAW it belongs to."],
+      ["Open a few sessions in the detail panel","For Pro Tools, Ableton Live and REAPER it shows tracks, plug-ins, audio and missing files. Does it match what your DAW shows? Live and REAPER users: this one matters most."],
+      ["Search, sort and filter","Search for a song name, sort a column, and filter by the DAW column."],
+      ["Unplug a drive, then plug it back in","Its sessions should stay in the catalog, marked as unplugged, and come back when it's plugged in."],
+      ["Play a bounce","Detail panel ▸ Bounces. Did it play, and did the transport behave?"]
+    ]},
+    {id:"use",tag:"Use",title:"Everyday use",items:[
+      ["Notice whether clicks answer at once","Wherever DAWN felt slow, froze or showed the spinning wheel, note where and for about how long."],
+      ["Watch a progress bar, then press Stop","Try Rescan all, a copy or a folder check. Did it say what it was doing, and did Stop stop it cleanly?"],
+      ["Export a PDF of one session","Detail panel ▸ Export PDF… Save it anywhere outside your session folders."],
+      ["Optional: make one change through its preview","For example Back up, or Copy them in where it's offered, on a session you don't mind. Read the preview first. Did the result match it? DAWN says what its check covered."],
+      ["Close the window, then bring it back","Closing hides DAWN; its sun stays in the menu bar. Bring it back from the Dock, or from the sun ▸ Open DAWN."],
+      ["Quit DAWN, then open it again","Sun ▸ Quit DAWN, or ⌘Q. Did it open quickly the second time?"]
+    ]},
+    {id:"daw",tag:"DAW mode",title:"DAW mode and the evidence log",items:[
+      ["Open Settings ▸ DAW mode and read it through","“DAWs tracked” should list Pro Tools, Ableton Live and REAPER. Note anything unclear."],
+      ["Optional: make the two Focus Shortcuts","In the Shortcuts app, named exactly DAWN Focus On and DAWN Focus Off. DAW mode works without them."],
+      ["Press Check the Mac","Did the check finish, and did what it said make sense?"],
+      ["Turn DAW mode on","The three parts marked “needs your password each time” are off until you switch them on. If you do, macOS asks in its own window; DAWN never sees the password. Note what “What DAW mode did” lists."],
+      ["Work in your DAW for about 10 minutes","Save, bounce once, and import a file. With Pro Tools, Live or REAPER, the status bar names your DAW and scans wait. Other DAWs aren't tracked yet: note what you saw."],
+      ["Check DAWN's CPU while your DAW plays","Activity Monitor ▸ CPU ▸ find DAWN. Note the % after a few minutes of playback. We aim for under 0.5 %."],
+      ["Quit your DAW, and end DAW mode","If “End DAW mode when the DAW quits” is on, it ends by itself. Is your Mac back as it was: apps, Time Machine, Spotlight, Focus?"],
+      ["Export evidence and run its checker","Settings ▸ DAW mode ▸ Export evidence… Then run the checker below in Terminal, inside the exported folder, and note the line that starts with consistent or broken. Please don't send us the export itself: it holds your folder names."]
+    ]},
+    {id:"finish",tag:"Finish",title:"Wrap up",items:[
+      ["Keep using DAWN for the rest of the round","Note anything, good or bad, as it happens."],
+      ["Send your beta journal","Settings ▸ Beta ▸ Send my beta journal. Read the card first: names are replaced, and nothing goes until you press Send. Mail or Gmail, your choice."],
+      ["Optional, last of all: try Remove DAWN","Settings ▸ License ▸ Remove DAWN… It only moves things to the Trash. Skip this if you'll keep testing."],
+      ["Tell us your overall impression","Use Add a general note. Would you use DAWN? What would make you use it every day?"]
+    ]}
+  ],
+  commands:[
+    {label:"Run the evidence checker",note:"in Terminal: type cd and a space, drag the exported folder onto the window, press Return, then run this",cmd:"python3 -I check_evidence.py"},
+    {label:"Optional: check the image arrived whole",note:"in Terminal, in your Downloads folder; compare with the values on your welcome page's download card",cmd:"shasum -a 256 DAWN-0.9.0b6-*.dmg"}
+  ],
+  factsTitle:"Good to know",
+  facts:[
+    ["Which image?","Apple menu ▸ About This Mac. “Chip: Apple M…” means apple-silicon; “Processor: Intel” means intel."],
+    ["Your files","A scan only reads. DAWN never writes into a session folder while scanning, and it changes files only after a preview and your click."],
+    ["What leaves","Nothing, unless you send it: the journal or a report, by email, after you've read it. Names are replaced in both."],
+    ["Your notes","Only you and Michael. Other testers don't see them."],
+    ["DAWs read","Inside: Pro Tools, Ableton Live and REAPER. Found and organised, not read inside yet: Logic, GarageBand, Studio One, Cubase, Nuendo, FL Studio, Bitwig and Reason."],
+    ["Help","BETA.pdf on the disk image covers everything. Report a problem in DAWN fills in the support address for you."]
+  ],
+  fixesTitle:"If something breaks",
+  fixes:[
+    ["DAWN changed or lost a file you didn't ask it to","Stop using DAWN and tell Michael straight away, with a Bug note and an email. This is the one thing it must never do."],
+    ["macOS says DAWN can't be opened","It isn't notarized. On macOS 15: System Settings ▸ Privacy & Security ▸ Open Anyway. On macOS 14: right-click DAWN in Applications ▸ Open ▸ Open. Only the first time."],
+    ["The Apple-silicon image won't open","Use the Intel image instead. macOS offers to install Rosetta 2 the first time; accept it. Please tell us in a Note on the download step."],
+    ["The scan seems stuck","The card above the list shows which drive is being read. If a DAW is running, DAWN waits and the status bar says which one. Pause scan is on the Drives page."],
+    ["A drive was only partly readable","Full Disk Access is off. Switch DAWN on in System Settings ▸ Privacy & Security ▸ Full Disk Access, then quit and reopen DAWN."],
+    ["Terminal asks to install developer tools when you run python3","That's macOS, not DAWN: python3 comes with them. Install them, or skip the checker step and say so in a Note."],
+    ["DAWN crashed or froze","Reopen it, then use Report a problem and say what you were doing. Add a Bug note on the step you were on."],
+    ["Send my beta journal doesn't open your mail","Pick Gmail in browser beside the buttons, or use Copy and paste it into an email to support@chatwithlife.com."]
+  ]
+};
+/* ===== END OF EDIT BLOCK ===== */
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm=it=>Array.isArray(it)?{text:it[0],note:it[1]||""}:it;
+const C=CONFIG;
+const B=window.DawnBeta, CODE=B.code(), SKEY=C.storageKey+(CODE?"."+CODE:"");
+const KINDS={works:"Works",bug:"Bug",confusing:"Confusing",idea:"Idea"};
+const secs=C.sections.map(s=>({...s,items:s.items.map(norm)}));
+const all=secs.flatMap(s=>s.items.map((_,i)=>s.id+"-"+i));
+const textOf=Object.fromEntries(secs.flatMap(s=>s.items.map((it,i)=>[s.id+"-"+i,it.text])));
+textOf.general="General";
+const when=t=>t?new Date(t).toLocaleString([],{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}):"";
+const device=(()=>{const u=navigator.userAgent;const os=/iPhone/.test(u)?"iPhone":/iPad/.test(u)?"iPad":/Android/.test(u)?"Android":/Mac/.test(u)?"Mac":/Windows/.test(u)?"Windows":/Linux/.test(u)?"Linux":"Other";const br=/Edg\//.test(u)?"Edge":/Chrome\//.test(u)?"Chrome":/Firefox\//.test(u)?"Firefox":/Safari\//.test(u)?"Safari":"Browser";return os+" · "+br+" · "+innerWidth+"×"+innerHeight})();
+
+document.title=C.title;$("title").textContent=C.title;$("subtitle").textContent=C.subtitle||"";$("intro").textContent=C.intro||"";
+$("privacy").textContent="Your ticks and notes are seen only by you and "+(C.organiser||"the organiser")+".";
+$("devLine").textContent=device;
+$("homeLink").href="./"+(CODE?"?t="+encodeURIComponent(CODE):"");
+
+/* state: one document per tester */
+let me={name:"",ticks:{},notes:[]};
+try{const l=JSON.parse(localStorage.getItem(SKEY)||"null");if(l)me=Object.assign(me,l)}catch(e){}
+const saveLocal=()=>{try{localStorage.setItem(SKEY,JSON.stringify(me))}catch(e){}};
+let online=false,writing=false,dirty=false;
+function push(){
+  saveLocal();
+  if(!online)return;
+  dirty=true;if(writing)return;
+  writing=true;dirty=false;
+  B.call("checklist",{name:me.name,ticks:me.ticks,notes:me.notes.map(n=>({...n,stepText:textOf[n.step]||n.step}))})
+    .then(()=>banner("Saved. "+(C.organiser||"The organiser")+" can see your progress.",true))
+    .catch(err=>banner(B.why(err)+" Your work is kept on this device."))
+    .finally(()=>{writing=false;if(dirty)push()});
+}
+function banner(t,ok){const b=$("banner");b.hidden=!t;b.textContent=t||"";b.className="banner"+(ok?" ok":"")}
+
+/* checklist */
+$("list").innerHTML=secs.map(s=>`<div class="phase" id="${esc(s.id)}"><div class="ph"><span class="tag">${esc(s.tag)}</span><h2>${esc(s.title)}</h2><span class="cnt" id="cnt-${esc(s.id)}"></span></div><ul>${s.items.map((it,i)=>{const k=s.id+"-"+i;return `<li><label><input type="checkbox" id="${esc(k)}"><span><b>${esc(it.text)}</b>${it.note?`<small>${esc(it.note)}</small>`:""}</span></label><button class="nb" data-note="${esc(k)}" id="nb-${esc(k)}">Note</button></li>`}).join("")}</ul></div>`).join("");
+const leds=$("leds");leds.style.setProperty("--n",all.length);leds.innerHTML=all.map(()=>"<b></b>").join("");
+const nav=$("phaseNav");nav.style.setProperty("--p",secs.length);nav.innerHTML=secs.map(s=>`<a href="#${esc(s.id)}" id="nav-${esc(s.id)}">${esc(s.tag)}</a>`).join("");
+$("allN").textContent=all.length;
+if(C.commands?.length){$("cmdCard").hidden=false;$("cmds").innerHTML=C.commands.map((c,i)=>`<div style="font-size:15px"><b>${esc(c.label)}</b>${c.note?` · ${esc(c.note)}`:""}</div><div class="cmd"><code id="c${i}">${esc(c.cmd)}</code><button data-copy="c${i}">Copy</button></div>`).join("")}
+if(C.facts?.length){$("factCard").hidden=false;$("factTitle").textContent=C.factsTitle||"Good to know";$("facts").innerHTML=C.facts.map(f=>`<dt>${esc(f[0])}</dt><dd>${esc(f[1])}</dd>`).join("")}
+if(C.fixes?.length){$("fixCard").hidden=false;$("fixTitle").textContent=C.fixesTitle||"If something breaks";$("fixes").innerHTML=C.fixes.map(f=>`<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join("")}
+
+function render(){
+  $("nameCard").hidden=!!me.name;
+  $("who").textContent=me.name?" · "+me.name:"";
+  const done=all.filter(k=>me.ticks[k]);
+  all.forEach(k=>{$(k).checked=!!me.ticks[k];const ns=me.notes.filter(n=>n.step===k),b=$("nb-"+k);b.innerHTML="Note"+(ns.length?`<span class="c">${ns.length}</span>`:"");b.classList.toggle("bug",ns.some(n=>n.kind==="bug"))});
+  [...leds.children].forEach((b,i)=>{b.className=i<done.length?"lit":""});
+  secs.forEach(s=>{const n=s.items.filter((_,i)=>me.ticks[s.id+"-"+i]).length,c=$("cnt-"+s.id);c.textContent=n+" / "+s.items.length;c.className="cnt"+(n===s.items.length?" full":"");$("nav-"+s.id).className=n===s.items.length?"done":""});
+  $("doneN").textContent=done.length;
+  const nx=all.find(k=>!me.ticks[k]);
+  $("nextUp").textContent=nx?"Next: "+textOf[nx]:"All done. Thank you!";
+  const mine=[...me.notes].sort((a,b)=>b.at-a.at);
+  $("myNotes").innerHTML=mine.length?mine.map(n=>`<div class="note"><span class="pill p-${esc(n.kind)}">${esc(KINDS[n.kind]||n.kind)}</span> <b>${esc(textOf[n.step]||n.step)}</b><p>${esc(n.text)}</p><div class="meta">${esc(when(n.at))} · <a href="#" data-del="${esc(n.id)}" style="color:var(--mute)">Delete</a></div></div>`).join(""):'<div class="sub">No notes yet.</div>';
+}
+$("list").addEventListener("change",e=>{if(e.target.type==="checkbox"){me.ticks={...me.ticks,[e.target.id]:e.target.checked};if(!e.target.checked)delete me.ticks[e.target.id];push();render()}});
+$("nameSave").addEventListener("click",()=>{const v=$("nameIn").value.trim();if(!v){$("nameIn").focus();return}me.name=v.slice(0,60);push();render()});
+$("nameIn").addEventListener("keydown",e=>{if(e.key==="Enter")$("nameSave").click()});
+
+/* note sheet */
+let noteStep="general";
+function openSheet(step){
+  if(!me.name){$("nameCard").hidden=false;$("nameIn").focus();banner("Add your name first, so we know who sent the note.");return}
+  noteStep=step;$("sheetStep").textContent="Note: "+(textOf[step]||"General");$("noteText").value="";$("sheet").hidden=false;$("noteText").focus();
+}
+document.addEventListener("click",async e=>{
+  const nb=e.target.closest("[data-note]");if(nb){openSheet(nb.dataset.note);return}
+  const del=e.target.closest("[data-del]");if(del){e.preventDefault();if(del.dataset.armed){me.notes=me.notes.filter(n=>n.id!==del.dataset.del);push();render()}else{del.dataset.armed="1";del.textContent="Tap again to delete"}return}
+  const cp=e.target.closest("[data-copy]");if(cp){try{await navigator.clipboard.writeText($(cp.dataset.copy).textContent);cp.textContent="Copied"}catch(err){cp.textContent="Select & copy"}setTimeout(()=>{cp.textContent="Copy"},2000)}
+});
+$("genNote").addEventListener("click",()=>openSheet("general"));
+$("sheetX").addEventListener("click",()=>{$("sheet").hidden=true});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("sheet").hidden=true});
+$("noteSend").addEventListener("click",()=>{
+  const text=$("noteText").value.trim();if(!text){$("noteText").focus();return}
+  const kind=document.querySelector('input[name=kind]:checked')?.value||"bug";
+  me.notes=[...me.notes,{id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),step:noteStep,kind,text:text.slice(0,3000),device,at:Date.now()}];
+  $("sheet").hidden=true;push();render();
+});
+
+
+render();
+banner(CODE?"Connecting… your ticks are kept on this device until it does.":"");
+
+/* your list on Michael's Sheet, found by the code in your personal link */
+async function load(){
+  if(!CODE){banner("Open this checklist from the personal link in Michael's email, or from your welcome page. Until then, your ticks stay on this device.");return}
+  try{
+    const r=await B.call("hello");
+    const d=r.checklist||{};
+    const ticks={...(d.ticks||{}),...me.ticks};
+    const ids=new Set((d.notes||[]).map(n=>n.id));
+    const notes=[...(d.notes||[]),...me.notes.filter(n=>!ids.has(n.id))];
+    const changed=Object.keys(ticks).length!==Object.keys(d.ticks||{}).length||notes.length!==(d.notes||[]).length;
+    me={name:(r.tester&&r.tester.name)||me.name,ticks,notes};
+    online=true;saveLocal();render();
+    if(changed)push();else banner("Connected. Your progress saves automatically.",true);
+  }catch(err){banner(B.why(err)+" Your ticks stay on this device meanwhile.")}
+}
+load();
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&online&&!writing)load()});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DAWN beta 6: welcome, tester</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="DAWN private beta: your welcome, brief, agreement and download.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE warm and sure, for musicians and engineers; short sentences
+   IDEA first light over the horizon: the brochure opens at night and the sun comes up as you read
+   PICTURE a half sun on a horizon line in the hero, its rays the eleven DAWs DAWN finds
+   COLOUR night navy and dawn amber; light mode is paper white with the same amber
+   TYPE Archivo 800 for display, Archivo 400 and 600 for text
+   LAYOUT hero; four "what it does" cards; new in beta 6; the brief; the image picker; I'm in; questions; phone stacks all */
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#0c1220);--ink:light-dark(#15171c,#eef0f4);--mut:light-dark(#5b6170,#a3aab8);--line:light-dark(#e6e3dc,#232c40);--panel:light-dark(#ffffff,#121a2c);--sun:light-dark(#c96d00,#ffb23e);--sunbg:light-dark(#fff3e0,#2a2213);--red:light-dark(#c62a1e,#ff6b5e);--blue:light-dark(#1f5fce,#79a8ff);--green:light-dark(#0f8a46,#43d08a)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 Archivo,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,5vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:960px;margin:0 auto}
+a{color:var(--blue);text-underline-offset:2px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+code{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:.88em;overflow-wrap:anywhere}
+h2{font-weight:800;font-size:clamp(26px,3.6vw,36px);line-height:1.1;letter-spacing:-.02em;margin:0 0 6px;text-wrap:balance}
+.lede{color:var(--mut);margin:0 0 22px;max-width:60ch}
+.hero{background:linear-gradient(180deg,#0a1020 0%,#1b2440 58%,#5a3a24 100%);color:#f4f1ea}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:end}
+.kicker{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:#ffcf86;font-weight:600;margin:0 0 10px}
+.hero h1{font-weight:800;font-size:clamp(44px,8vw,88px);line-height:.95;letter-spacing:-.035em;margin:0}
+.hero h1 span{color:#ffb23e}
+.hero .tag{font-size:clamp(19px,2.4vw,24px);line-height:1.35;margin:16px 0 0;max-width:30ch}
+.hero .who{color:#cfd3de;margin:14px 0 0;max-width:46ch}
+.hero svg{width:100%;height:auto;display:block}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card h3{margin:0 0 6px;font-size:19px;line-height:1.25}
+.card p{margin:0;color:var(--mut);font-size:16px}
+.card .ic{width:34px;height:34px;border-radius:50%;background:var(--sunbg);color:var(--sun);display:grid;place-items:center;font-weight:800;margin-bottom:10px}
+ul.new{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+ul.new li{padding-left:28px;position:relative;max-width:72ch}
+ul.new li::before{content:"";position:absolute;left:4px;top:.55em;width:12px;height:12px;border-radius:50%;background:var(--sun)}
+.when{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.when div{border-top:5px solid var(--sun);padding-top:10px}
+.when b{display:block;font-size:18px}
+.when span{color:var(--mut);font-size:15px}
+.sit{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px;margin-bottom:18px}
+.sit ol{margin:8px 0 0;padding-left:20px}
+.sit li{margin-bottom:4px}
+.rules{border:2px solid var(--red);border-radius:14px;padding:16px 18px;background:var(--panel)}
+.rules h3{margin:0 0 8px;color:var(--red);font-size:18px}
+.rules ol{margin:0;padding-left:20px}
+.rules li{margin-bottom:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;font:inherit;font-weight:700;font-size:16px;min-height:46px;padding:0 20px;border-radius:10px;border:0;background:var(--sun);color:#1a1206;text-decoration:none;cursor:pointer}
+.btn.ghost{background:none;border:1px solid var(--line);color:var(--ink)}
+.seg{display:inline-flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}
+.seg button,.pick button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true],.pick button[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#1a1206;font-weight:700}
+.answer{background:var(--sunbg);border-radius:12px;padding:14px 16px;min-height:56px}
+.answer code{font-size:15px;font-weight:600}
+form.in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}
+form.in .full{grid-column:1/-1}
+form.in label,form.in .lab{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+input,select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;min-height:46px;padding:0 12px;width:100%}
+.pick{display:flex;flex-wrap:wrap;gap:6px}
+.status{font-size:15px;color:var(--mut);margin:10px 0 0}
+.status.ok{color:var(--green)}
+.linkbar{background:var(--sunbg);border-bottom:1px solid var(--line);font-weight:600}
+.linkbar[hidden]{display:none}
+.cov{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px;margin:10px 0 16px}
+.cov div{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--panel);font-size:14px}
+.cov b{display:block;font-size:22px;font-variant-numeric:tabular-nums}
+.cov .lo b{color:var(--red)}
+.cov .ok b{color:var(--green)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;font-weight:600}
+details{border-bottom:1px solid var(--line);padding:4px 0}
+summary{cursor:pointer;font-weight:600;font-size:17px;padding:10px 0;list-style-position:outside}
+details p{margin:0 0 12px;color:var(--mut);max-width:72ch}
+.foot{color:var(--mut);font-size:14px}
+.agree{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px}
+.agree h3,.dl h3{margin:0 0 4px;font-size:19px}
+.legal{max-height:340px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:2px 16px;background:var(--bg);font-size:15px;line-height:1.55;margin:12px 0 14px}
+.legal p{margin:12px 0}
+.legal ul{margin:0 0 12px;padding-left:20px}
+.sign{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.sign>div{flex:1 1 240px}
+.sign label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.dl{border:2px solid var(--sun);border-radius:14px;padding:18px;background:var(--panel)}
+.dl.locked{border-style:dashed;border-color:var(--line)}
+.dl .row{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0}
+.sums{font-size:14px;color:var(--mut);margin:14px 0 0}
+.sums code{display:block;margin-top:2px}
+@media(max-width:700px){
+.hero .wrap{grid-template-columns:minmax(0,1fr)}
+.hero svg{max-width:420px}
+.when{grid-template-columns:minmax(0,1fr)}
+form.in{grid-template-columns:minmax(0,1fr)}
+table,tbody,tr,td{display:block}
+thead{display:none}
+tr{border-bottom:1px solid var(--line);padding:6px 0}
+td{border:0;padding:2px 0}
+}
+</style>
+</head>
+<body>
+<header class="band hero">
+<div class="wrap">
+<div>
+<p class="kicker">Private beta · round 1 · 10 to 18 December</p>
+<h1>DAWN<span>.</span></h1>
+<p class="tag">Every session you've ever made, found, read and kept safe.</p>
+<p class="who">DAWN, the DAW Navigator by MSR Audio, is in private beta, and you're one of a handful of people testing it. Thank you. This page is your welcome and your brief.</p>
+</div>
+<svg viewBox="0 0 400 230" role="img" aria-label="A half sun rising over a horizon line, with eleven rays">
+<defs><radialGradient id="g" cx="50%" cy="100%" r="70%"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#ff9f1c"/></radialGradient></defs>
+<g id="rays" stroke="#ffb23e" stroke-width="5" stroke-linecap="round" opacity=".8"></g>
+<path d="M120 200 A80 80 0 0 1 280 200 Z" fill="url(#g)"/>
+<line x1="10" y1="200" x2="390" y2="200" stroke="#f4f1ea" stroke-width="3"/>
+</svg>
+</div>
+</header>
+<div class="band linkbar" id="linkBar" role="status" hidden style="padding-block:14px"></div>
+
+<main>
+<section class="band">
+<div class="wrap">
+<h2>What DAWN does</h2>
+<p class="lede">It runs on your Mac and reads your drives. Your sessions stay where they are.</p>
+<div class="grid4">
+<div class="card"><div class="ic">1</div><h3>Finds every session</h3><p>A catalog of the projects on all your drives, unplugged ones included, from eleven DAWs. Search, sort and filter without opening a session.</p></div>
+<div class="card"><div class="ic">2</div><h3>Reads inside</h3><p>For Pro Tools, Ableton Live and REAPER: tracks, plug-ins, audio, missing files, tempo and version. Play the bounces right there.</p></div>
+<div class="card"><div class="ic">3</div><h3>Copies safely</h3><p>Every change shows a preview and waits for your click. Every copy is checked against its original.</p></div>
+<div class="card"><div class="ic">4</div><h3>DAW mode</h3><p>One switch quiets the Mac for a take, then puts it back. While your DAW runs, DAWN keeps a plain log of what appeared in your session folders.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band" style="padding-top:0">
+<div class="wrap">
+<h2>New in beta 6</h2>
+<p class="lede">If you tried an earlier beta, these are the things to look at.</p>
+<ul class="new">
+<li><b>It answers at once.</b> Long jobs run in the background, say what they're doing, show a progress bar where they can, and have a Stop button.</li>
+<li><b>DAW mode and the evidence log,</b> in Settings ▸ DAW mode and in the menu bar's sun.</li>
+<li><b>Export evidence</b> makes a folder with a report, the log and a small checker you can run yourself.</li>
+<li><b>Scans, copies and playback wait</b> while Pro Tools, Live or REAPER runs, and the status bar says which one.</li>
+</ul>
+</div>
+</section>
+
+<section class="band" style="background:var(--panel);border-block:1px solid var(--line)">
+<div class="wrap">
+<h2>Your brief</h2>
+<p class="lede">About two hours in all, spread over the round, plus using DAWN as you normally work.</p>
+<div class="when">
+<div><b>Thu 10 Dec</b><span>The round opens: download and install</span></div>
+<div><b>Mon 14 Dec</b><span>Michael checks in</span></div>
+<div><b>Fri 18 Dec</b><span>Last notes, then send your journal</span></div>
+</div>
+<div class="sit">
+<div class="card"><h3>Sitting A · about an hour</h3><ol><li>Sign the agreement at the bottom of this page, download DAWN, install it and go through the first run.</li><li>Let the first scan finish. A big archive can take hours, and it runs in the background.</li><li>Look around: search, open sessions, play a bounce.</li></ol></div>
+<div class="card"><h3>Sitting B · about an hour</h3><ol><li>Turn on DAW mode and work in your DAW for ten minutes.</li><li>Make one change through its preview.</li><li>Export evidence and run its checker.</li></ol></div>
+</div>
+<p>Every step, with a Note button for what works, breaks or confuses you, is on <b>your test checklist</b>. Only you and Michael see your notes.</p>
+<p><a class="btn" href="checklist.html" data-checklist>Open the test checklist</a></p>
+<div class="rules" style="margin-top:22px">
+<h3>The three things that matter most</h3>
+<ol>
+<li><b>Keep your DAW closed</b> while DAWN does its first scan.</li>
+<li><b>Tell Michael straight away if a file ever changes or goes missing</b> without you asking. DAWN should never touch a session without a preview and your click.</li>
+<li><b>Don't send us your sessions, audio, catalog or evidence export.</b> Your beta journal and your notes are all we need.</li>
+</ol>
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<h2>I'm in</h2>
+<p class="lede">Tell Michael about your setup, so he knows which Macs and DAWs the round covers. Every field is optional except your name.</p>
+<form class="in" id="inForm" novalidate>
+<div><label for="fName">Your name</label><input id="fName" maxlength="60" autocomplete="name" required></div>
+<div><label for="fMac">Your Mac</label><input id="fMac" maxlength="80" placeholder="e.g. MacBook Pro 14-inch, 2023"></div>
+<div><span class="lab" id="chipLab">Chip</span><div class="pick" role="group" aria-labelledby="chipLab" id="fChip"><button type="button" data-v="Apple silicon" aria-pressed="false">Apple silicon</button><button type="button" data-v="Intel" aria-pressed="false">Intel</button></div></div>
+<div><label for="fOs">macOS version</label><input id="fOs" maxlength="40" placeholder="e.g. 15.2"></div>
+<div class="full"><span class="lab" id="dawLab">The DAWs you use</span><div class="pick" role="group" aria-labelledby="dawLab" id="fDaws"></div></div>
+<div><label for="fSize">About how many sessions do you have?</label><select id="fSize"><option value="">Choose</option><option>Under 100</option><option>100 to 500</option><option>More than 500</option><option>No idea</option></select></div>
+<div><label for="fDrives">Where do they live?</label><select id="fDrives"><option value="">Choose</option><option>On this Mac</option><option>External drives</option><option>Both</option><option>A server or NAS too</option></select></div>
+<div class="full"><button class="btn" type="submit" id="inBtn">I'm in</button><p class="status" id="inStatus" aria-live="polite">Connecting…</p></div>
+</form>
+</div>
+</section>
+
+<section class="band" style="padding-top:0" id="get">
+<div class="wrap">
+<h2>Sign, then download</h2>
+<p class="lede">Read the Beta Tester Agreement and sign it with your name. Your download appears as soon as you've signed. DAWN shows you the same agreement again when it first opens.</p>
+<div class="agree">
+<h3>Beta Tester Agreement</h3>
+<p class="foot" style="margin:0">Version 2026-12-01 · Life Is For Everyone LLC</p>
+<div class="legal" id="legal" tabindex="0" role="region" aria-label="The Beta Tester Agreement">
+<p>Life Is For Everyone LLC, a California limited liability company ("we," "us," "LIFE") is inviting you to test a pre-release version of DAWN, a macOS desktop app for music producers ("the App"). This is a short agreement between you and us about that testing. By installing the App or clicking "I agree," you accept these terms.</p>
+<p>1. <b>What this is.</b> You're one of a small group of invited testers. This isn't a public release, and the App isn't finished. Things may break, change, or disappear between versions.</p>
+<p>2. <b>No warranty, no promised support.</b> The App is provided "as is." We don't guarantee it will work correctly, won't crash, or won't cause problems on your Mac. We may answer your questions or fix things you report, but we're not promising ongoing support during the beta.</p>
+<p>3. <b>Keep it confidential.</b> Please don't share the App, screenshots of it, how it works, or its features with anyone outside this beta, until we release it publicly. You're welcome to talk about your experience with us (the people at LIFE) at any time — that's how feedback works. If you want to show someone else, ask us first.</p>
+<p>4. <b>Your feedback is ours to use.</b> Anything you tell us about the App — bug reports, suggestions, complaints, ideas — we can use freely to improve DAWN or anything else we make, without paying you or crediting you for it.</p>
+<p>5. <b>Don't take the App apart or pass it around.</b> Please don't reverse engineer, decompile, or try to extract the App's code, and don't share the installer with anyone else.</p>
+<p>6. <b>Your files are your responsibility.</b> DAWN reads your music project files (things like your DAW sessions) to do its job. It only makes copies of your files when you specifically ask it to. We're not responsible for your backups — please keep your own, as you normally would before running any new software on your projects.</p>
+<p>7. <b>How long this lasts.</b> This agreement lasts as long as you're testing DAWN. Either of us can end it at any time, for any reason, just by saying so. When it ends (or when the beta ends), please stop using the App, delete the installer and any copies of it from your computer, and let us know you've done so if we ask.</p>
+<p>8. <b>A few basics.</b></p>
+<ul><li>You're testing this as an individual, not as a business deal — this doesn't create any partnership, employment, or payment arrangement between us.</li><li>You confirm you're an adult able to enter into this kind of agreement.</li><li>Sections 3, 4, 5, and 6 keep applying even after this agreement ends.</li><li>This agreement, and anything arising from it, is governed by California law, and any dispute will be handled in the state or federal courts located in Los Angeles County, California.</li><li>This is the whole agreement between us about the beta — any side understanding needs to be in writing to count.</li></ul>
+<p>Thank you for helping us build DAWN.</p>
+</div>
+<div class="sign">
+<div><label for="aName">Your full name</label><input id="aName" maxlength="80" autocomplete="name"></div>
+<button class="btn" type="button" id="aBtn" disabled>I agree</button>
+</div>
+<p class="status" id="aStatus" aria-live="polite">Scroll to the end of the agreement, then type your name.</p>
+</div>
+<div class="dl locked" id="dl">
+<h3>Your download</h3>
+<p style="margin:0 0 4px;color:var(--mut)">Apple menu ▸ About This Mac shows your chip. Pick what it says.</p>
+<div class="seg" role="group" aria-label="Your Mac's chip">
+<button type="button" data-chip="arm" aria-pressed="false">Chip: Apple M1 or later</button><button type="button" data-chip="intel" aria-pressed="false">Processor: Intel</button><button type="button" data-chip="unsure" aria-pressed="false">Not sure</button>
+</div>
+<div class="answer" id="chipAnswer" aria-live="polite">Pick one above.</div>
+<div class="row" id="dlLinks" aria-live="polite"><p class="status">The download links appear here once you've signed the agreement.</p></div>
+<p class="sums">To check a download arrived whole, run <code>shasum -a 256</code> on it in Terminal. It should print:<code>Apple silicon: 18f5a291dcaaa19ee1d242cb0679ca444e1464020dd77ee59daf66e59ad2bb25</code><code>Intel: 110fa154d2ec4c98d530f3c4ebb9e2ebf7eedec4d95ff6880fcaff24520751e6</code></p>
+</div>
+</div>
+</section>
+
+<section class="band" style="padding-top:0">
+<div class="wrap">
+<h2>Questions</h2>
+<details><summary>Where do my answers on this page go?</summary><p>To a private Google Sheet that only Michael can open: your setup, your ticks and notes from the checklist, and your signature. Nothing else is collected, and nothing is shared.</p></details>
+<details><summary>Why do I sign an agreement before downloading?</summary><p>It's the Beta Tester Agreement DAWN shows when it first opens. In short: keep the beta confidential, don't pass the installer on, and keep your own backups. Signing here records it before you download. Only you and Michael see your signature.</p></details>
+<details><summary>Why does macOS warn me the first time I open DAWN?</summary><p>This beta isn't notarized by Apple yet. On macOS 15 or later: System Settings ▸ Privacy &amp; Security ▸ Open Anyway. On macOS 14: right-click DAWN in Applications ▸ Open ▸ Open. You do this once.</p></details>
+<details><summary>Why does it ask for Full Disk Access?</summary><p>Without it, macOS hides parts of your drives from apps, and a scan would quietly miss sessions. DAWN never changes this setting itself, and it tells you when a drive was only partly readable.</p></details>
+<details><summary>Will it slow down my sessions?</summary><p>Scans, copies and playback wait while Pro Tools, Live or REAPER is running. While your DAW plays, DAWN should use almost no CPU. If you see otherwise, that's exactly what we want to hear.</p></details>
+<details><summary>What leaves my Mac?</summary><p>Nothing, unless you send it. Your beta journal and Report a problem go by email, only after you've read them, with song, file, folder and drive names replaced. There's no account, no server and no analytics.</p></details>
+<details><summary>What is the evidence log for?</summary><p>It's a plain record of which files appeared in your session folders while your DAW was running. It doesn't prove who made a file, and the export says so. It lives in a folder called DAWN Evidence next to DAWN's data.</p></details>
+<details><summary>My DAW isn't Pro Tools, Live or REAPER. Can I still test?</summary><p>Yes. DAWN finds and organises projects from Logic, GarageBand, Studio One, Cubase, Nuendo, FL Studio, Bitwig and Reason too. It doesn't read inside them yet, and that's on the way. Tell us if it misses one of your projects.</p></details>
+<details><summary>Where's the assistant?</summary><p>It's switched off in this beta and comes back in a later version.</p></details>
+<details><summary>Is "DAWN" the final name?</summary><p>It's a working name and may change before release.</p></details>
+<details><summary>Something went wrong. What do I do?</summary><p>Use Report a problem in DAWN (bottom of the sidebar, or the Help menu), and add a Bug note on the checklist step you were on. If a file changed or went missing, stop using DAWN and tell Michael straight away.</p></details>
+</div>
+</section>
+
+<footer class="band" style="padding-top:0">
+<div class="wrap">
+<p class="foot">DAWN 0.9.0b6 · beta 6 · your answers, notes, signature and download link are private to you and Michael. BETA.pdf on the disk image has the full read-me.</p>
+</div>
+</footer>
+</main>
+<script src="config.js"></script>
+<script src="api.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const AGREEMENT="2026-12-01";
+const B=window.DawnBeta, CODE=B.code();
+const DAWS=["Pro Tools","Ableton Live","REAPER","Logic Pro","FL Studio","Studio One","Cubase or Nuendo","Bitwig Studio","Other"];
+const device=(()=>{const u=navigator.userAgent;const os=/iPhone/.test(u)?"iPhone":/iPad/.test(u)?"iPad":/Android/.test(u)?"Android":/Mac/.test(u)?"Mac":/Windows/.test(u)?"Windows":"Other";const br=/Edg\//.test(u)?"Edge":/Chrome\//.test(u)?"Chrome":/Firefox\//.test(u)?"Firefox":/Safari\//.test(u)?"Safari":"Browser";return os+" · "+br})();
+let me={name:"",mac:"",chip:"",os:"",daws:[],size:"",drives:"",joined:false};
+let signed=null,links=null,chip="",readToEnd=false,online=false,problem="";
+
+/* the sun's rays: one per DAW DAWN finds */
+{const g=$("rays");let h="";for(let i=0;i<11;i++){const a=Math.PI*(i+1)/12,x1=200-Math.cos(a)*100,y1=200-Math.sin(a)*100,x2=200-Math.cos(a)*(i%2?150:175),y2=200-Math.sin(a)*(i%2?150:175);h+=`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"/>`}g.innerHTML=h}
+
+/* the checklist link carries the personal code */
+for(const a of document.querySelectorAll("a[data-checklist]"))a.href="checklist.html"+(CODE?"?t="+encodeURIComponent(CODE):"");
+
+/* which image */
+const ANS={
+arm:'Take <code>DAWN-0.9.0b6-apple-silicon.dmg</code>. It hasn\'t been run on an Apple-silicon Mac before yours, so tell us how it goes. If it won\'t open, take the Intel one: macOS offers to install Rosetta 2 the first time.',
+intel:'Take <code>DAWN-0.9.0b6-intel.dmg</code>.',
+unsure:'Click the Apple menu at the top left of the screen, choose About This Mac, and look for “Chip” or “Processor”. “Chip: Apple M…” means Apple silicon; “Processor: … Intel” means Intel.'};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-chip]");if(!b)return;for(const x of document.querySelectorAll("[data-chip]"))x.setAttribute("aria-pressed",String(x===b));$("chipAnswer").innerHTML=ANS[b.dataset.chip];chip=b.dataset.chip;renderLinks()});
+
+/* I'm in */
+$("fDaws").innerHTML=DAWS.map(d=>`<button type="button" data-v="${esc(d)}" aria-pressed="false">${esc(d)}</button>`).join("");
+function fill(){
+$("fName").value=me.name||"";$("fMac").value=me.mac||"";$("fOs").value=me.os||"";$("fSize").value=me.size||"";$("fDrives").value=me.drives||"";
+for(const b of $("fChip").children)b.setAttribute("aria-pressed",String(b.dataset.v===me.chip));
+for(const b of $("fDaws").children)b.setAttribute("aria-pressed",String((me.daws||[]).includes(b.dataset.v)));
+$("inBtn").textContent=me.joined?"Update":"I'm in";
+}
+$("fChip").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const on=b.getAttribute("aria-pressed")!=="true";for(const x of $("fChip").children)x.setAttribute("aria-pressed","false");b.setAttribute("aria-pressed",String(on))});
+$("fDaws").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;b.setAttribute("aria-pressed",String(b.getAttribute("aria-pressed")!=="true"))});
+const status=(t,ok)=>{$("inStatus").textContent=t;$("inStatus").className="status"+(ok?" ok":"")};
+$("inForm").addEventListener("submit",async e=>{
+e.preventDefault();
+const name=$("fName").value.trim().slice(0,80);
+if(!name){status("Add your name first.");$("fName").focus();return}
+if(!online){status(problem||"Still connecting. Try again in a moment.");return}
+const profile={name,mac:$("fMac").value.trim().slice(0,80),chip:([...$("fChip").children].find(b=>b.getAttribute("aria-pressed")==="true")||{}).dataset?.v||"",os:$("fOs").value.trim().slice(0,40),daws:[...$("fDaws").children].filter(b=>b.getAttribute("aria-pressed")==="true").map(b=>b.dataset.v),size:$("fSize").value,drives:$("fDrives").value};
+$("inBtn").disabled=true;status("Sending…");
+try{const r=await B.call("join",{profile});me=Object.assign(me,r.tester||{});fill();status("You're in. Michael can see your setup. Next: sign the agreement below.",true)}
+catch(err){status(B.why(err))}
+$("inBtn").disabled=false;
+});
+fill();
+
+/* the agreement and the download it unlocks */
+const aMsg=(t,ok)=>{$("aStatus").textContent=t;$("aStatus").className="status"+(ok?" ok":"")};
+const day=ms=>new Date(ms).toLocaleDateString([],{day:"numeric",month:"long",year:"numeric"});
+const safeUrl=u=>{try{const x=new URL(String(u||"").trim());return x.protocol==="https:"?x.href:""}catch(e){return ""}};
+function gate(){
+if(signed)return;
+const named=$("aName").value.trim().length>=2;
+$("aBtn").disabled=!(readToEnd&&named);
+aMsg(!readToEnd?"Scroll to the end of the agreement, then type your name.":!named?"Now type your full name.":"Press I agree to sign.");
+}
+function renderAgree(){
+if(signed){
+$("aName").value=signed.name;$("aName").disabled=true;$("aBtn").disabled=true;$("aBtn").textContent="Signed";
+aMsg(`Signed by ${signed.name} on ${day(signed.at)} · agreement version ${signed.version}. Your download is below.`,true);
+}else{
+$("aName").disabled=false;$("aBtn").textContent="I agree";
+if(!$("aName").value&&me.name)$("aName").value=me.name;
+gate();
+}
+renderLinks();
+}
+function renderLinks(){
+const box=$("dlLinks");
+if(!signed){$("dl").classList.add("locked");box.innerHTML=`<p class="status">The download links appear here once you've signed the agreement.</p>`;return}
+$("dl").classList.remove("locked");
+const arm=safeUrl(links&&links.arm),intel=safeUrl(links&&links.intel);
+if(!arm&&!intel){box.innerHTML=`<p class="status">Michael hasn't added the download yet. Come back to this page later; it appears here once he has.</p>`;return}
+const b=(u,label,k)=>u?`<a class="btn${chip&&chip!=="unsure"&&chip!==k?" ghost":""}" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${label}</a>`:"";
+box.innerHTML=b(arm,"Download for Apple silicon","arm")+b(intel,"Download for Intel","intel");
+}
+{const legal=$("legal");const end=()=>{if(!readToEnd&&legal.scrollTop+legal.clientHeight>=legal.scrollHeight-8){readToEnd=true;gate()}};
+legal.addEventListener("scroll",end,{passive:true});requestAnimationFrame(end);}
+$("aName").addEventListener("input",gate);
+$("aBtn").addEventListener("click",async()=>{
+const name=$("aName").value.trim().slice(0,80);
+if(!readToEnd||name.length<2||signed)return;
+if(!online){aMsg(problem||"Still connecting. Try again in a moment.");return}
+$("aBtn").disabled=true;aMsg("Signing…");
+try{const r=await B.call("sign",{name,version:AGREEMENT,device});signed=r.signed;links=r.links;renderAgree()}
+catch(err){gate();aMsg(B.why(err))}
+});
+
+/* start: who is this? */
+function offline(err){
+problem=B.why(err);online=false;
+$("linkBar").hidden=false;$("linkBar").innerHTML=`<div class="wrap">${esc(problem)} You can still read everything here.</div>`;
+status(problem);aMsg(problem);
+}
+renderAgree();
+status("Connecting…");
+(async()=>{
+if(!CODE){offline({code:"bad-code"});return}
+try{
+const r=await B.call("hello");
+online=true;
+me=Object.assign(me,r.tester||{});fill();
+status(me.joined?"You're in. Change anything and press Update.":"Fill this in and press I'm in.",me.joined);
+if(r.agreementVersion&&r.agreementVersion!==AGREEMENT){offline({code:"old-version"});return}
+signed=r.signed&&r.signed.version===AGREEMENT?r.signed:null;
+if(signed){try{links=(await B.call("links")).links}catch(err){}}
+renderAgree();
+}catch(err){offline(err)}
+})();
+}
+</script>
+</body>
+</html>
